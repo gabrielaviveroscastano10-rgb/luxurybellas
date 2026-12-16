@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>LUXURY BELLAS – Valoración gratuita</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbf7f6;--card:#fff;--tx:#2b2326;--mut:#7a6a6f;--ac:#b5546e;--bd:#ead9de;--no:#b3392f}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1618;--card:#2a2124;--tx:#f3e9ec;--mut:#b9a6ac;--ac:#e08aa3;--bd:#44343a;--no:#ff8f86}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font:600 26px/1.2 Georgia,serif;margin:8px 0 4px}.sub{color:var(--mut);margin:0 0 20px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 12px;color:var(--ac)}
+label.l{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+input[type=text],input[type=tel],textarea{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:64px;resize:vertical}
+.opt{display:block;margin:0 0 8px}.opt input{display:none}
+.opt span{display:block;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;font-size:15px;cursor:pointer;background:var(--bg)}
+.opt input:checked+span{background:var(--ac);border-color:var(--ac);color:#fff}
+.warn{background:var(--bg);border:1px solid var(--ac);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+.ph{display:flex;gap:12px;align-items:center;border:1px dashed var(--ac);border-radius:14px;padding:10px;margin-bottom:10px}
+.ph .t{flex:1;font-size:15px}.ph .t small{display:block;color:var(--mut);font-size:13px}
+.ph img{width:64px;height:64px;object-fit:cover;border-radius:10px;display:none}
+.ph button{border:0;background:var(--ac);color:#fff;padding:9px 14px;border-radius:10px;font:600 14px -apple-system,sans-serif;cursor:pointer}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:15px}.chk input{margin-top:4px;width:20px;height:20px;flex:none}
+.btn{display:block;width:100%;text-align:center;padding:15px;border:0;border-radius:14px;background:#25a05a;color:#fff;font:600 17px -apple-system,sans-serif;cursor:pointer;text-decoration:none;margin-bottom:12px}
+.btn.b2{background:var(--ac)}
+.err{color:var(--no);font-size:14px;margin:10px 0;min-height:20px}.note{font-size:13px;color:var(--mut)}
+.info{border:1px solid var(--ac);border-radius:14px;padding:14px;margin:0 0 14px;background:var(--bg);font-size:14.5px}.info h3{margin:0 0 6px;font-size:17px;color:var(--ac)}.info h4{margin:12px 0 4px;font-size:14px}.info ul{margin:0;padding-left:20px}.info li{margin-bottom:3px}.info p{margin:0 0 6px}
+
+</style>
+</head>
+<body>
+<main>
+<h1>💗 LUXURY BELLAS</h1>
+<p class="sub">Valoración virtual gratuita y sin compromiso. Llena tus datos y adjunta tus fotos para que podamos orientarte.</p>
+<div class="warn">Atención: lunes a sábado, 8:00 a.m. a 6:00 p.m. La valoración es solo virtual, por fotos. Nuestros procedimientos son estéticos, no quirúrgicos, y no son liposucciones. No solicitamos pagos anticipados antes de tu decisión final.</div>
+
+<section><h2>1. Tus datos</h2>
+<label class="l">Nombre completo</label><input type="text" id="nombre" autocomplete="name">
+<label class="l">Ciudad</label><input type="text" id="ciudad">
+<label class="l">Número de celular</label><input type="tel" id="tel">
+<label class="l">Edad</label><input type="text" id="edad" inputmode="numeric">
+<label class="l">Peso (kg)</label><input type="text" id="pe" inputmode="decimal" placeholder="Ej: 65">
+<label class="l">Estatura (cm)</label><input type="text" id="est" inputmode="numeric" placeholder="Ej: 165">
+</section>
+
+<section><h2>2. ¿Qué te interesa?</h2>
+<p class="note" style="margin-top:0">Elige uno o varios y lee la información de cada procedimiento.</p>
+<div id="procs"></div>
+<div id="infos"></div>
+<label class="l">Zona que quieres tratar</label><input type="text" id="zona">
+<label class="l">¿Qué resultado esperas?</label><textarea id="result"></textarea>
+</section>
+
+<section><h2>3. Tu salud</h2>
+<label class="l" style="margin-top:0">¿Eres alérgica a algún medicamento? ¿Cuál?</label><input type="text" id="aler" placeholder="Si no, escribe: no">
+<label class="l">¿Tienes alguna enfermedad? ¿Cuál?</label><input type="text" id="enf" placeholder="Si no, escribe: no">
+<label class="l">¿Estás embarazada o en lactancia?</label><input type="text" id="emb" placeholder="Sí / No">
+<label class="l">Cirugías o procedimientos estéticos previos</label><textarea id="prev"></textarea>
+</section>
+
+<section><h2>4. Tus fotos</h2>
+<p class="note" style="margin-top:0">Fotos en panty (ropa interior) donde se vean claramente la zona alta y la baja del cuerpo, de pie, con el cuerpo recto y buena luz. Puedes tomarlas ahora o elegirlas de tu galería.</p>
+<div id="slots"></div>
+</section>
+
+<section><label class="chk"><input type="checkbox" id="auto"> <span>Autorizo que mis fotos y datos se usen solo para mi valoración y se traten de forma confidencial.</span></label></section>
+
+<p class="err" id="err"></p>
+<a class="btn" id="send" href="#" role="button">Enviar por WhatsApp</a>
+<p class="note">Se enviará <b>un solo archivo PDF</b> con tus datos y tus fotos. Se abrirá el menú de compartir de tu celular: elige WhatsApp y el chat de Luxury Bellas.</p>
+
+<div id="dl" style="display:none"><p class="note">Tu celular no permite compartir directo. Se descargó el PDF con tus datos y fotos. Abre el chat de WhatsApp y adjúntalo con el clip.</p><a class="btn b2" id="sh2" href="#" role="button">Compartir el PDF por WhatsApp</a>
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener">Abrir chat de WhatsApp</a>
+<p class="note">Si no se abre el menú de compartir: en el chat toca <b>+</b>, elige <b>Documento</b> y busca el PDF en Descargas o en la app Archivos.</p><p class="note" id="why"></p></div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+var WA="573145379968";
+var PROCS=["Mini Lipo Láser","Mini Endolyse Reductor","MiniDermo","Glúteos Hidrogel","Alectomía","Lipopapada"];
+var SL=[["fr","De frente","Zona alta y baja visibles",1],["ld","De lado","Brazos ligeramente separados",1],["po","De espalda","Zona alta y baja visibles",1],["li","Del otro lado (opcional)","Lado contrario",0],["pp","Perfil para lipopapada","De perfil, cabeza ligeramente inclinada hacia abajo",0]];
+var COMUN="Los resultados varían según cada paciente y no se pueden garantizar. El 60 % del resultado depende de tu compromiso: masajes completos, buena alimentación y uso adecuado de la faja. Valoración virtual gratuita y sin compromiso.";
+var P=[
+{n:"Mini Lipo Láser",s:"Mini extracción lipídica ambulatoria",
+d:"Procedimiento estético no quirúrgico (no es una liposucción) que elimina la grasa localizada en zonas pequeñas del cuerpo mediante una cánula delgada y láser frío. Además estimula la producción de colágeno y elastina, lo que ayuda a mejorar la firmeza de la piel.",
+f:["Duración aproximada: 30 minutos por zona.","Se realiza con anestesia local.","Permite extraer hasta 500 ml por zona, sin cirugías mayores.","Puedes retomar tus actividades el mismo día.","La cicatriz resultante es muy pequeña.","Zonas: abdomen completo, espalda completa, cintura y derriel."],
+i:["Faja postquirúrgica y tabla de cortesía.","Valoración virtual gratuita por fotos.","Los medicamentos no están incluidos."],
+c:["Descanso inicial y analgésicos si se requieren.","Uso adecuado de la faja.","Masajes postoperatorios completos (drenaje y moldeado) y buena alimentación."],
+r:["Inflamación, moretones, dolor y sensibilidad en la zona.","Irregularidades o asimetrías.","Infección, cambios temporales de la sensibilidad de la piel.","Resultado distinto al esperado."]},
+{n:"Mini Endolyse Reductor",s:"No quirúrgico",
+d:"Tratamiento láser mínimamente invasivo que retira grasa localizada y tensa la piel. Se introduce una fibra láser muy delgada bajo la piel para estimular el colágeno y mejorar la firmeza.",
+f:["No requiere cirugía.","Sin exámenes ni incapacidad.","Elimina grasa localizada y mejora la flacidez.","Zonas: abdomen completo, espalda completa y cintura."],
+i:["2 sesiones de drenaje linfático.","2 sesiones de cavitación.","1 sesión con lámpara infrarroja.","2 sesiones de manta térmica.","2 sesiones de maderoterapia."],
+c:["Los masajes son obligatorios: puedes hacerlos en la estética o con quien elijas.","Buena alimentación e hidratación durante el proceso."],
+r:["Enrojecimiento, inflamación, moretones o sensibilidad.","Molestia o quemadura superficial (poco frecuente).","Infección (poco frecuente) y resultado distinto al esperado."]},
+{n:"MiniDermo",s:"Recorte de piel + moldeo",
+d:"Procedimiento mínimamente invasivo enfocado en eliminar el exceso de piel y grasa de la parte baja del abdomen, principalmente debajo del ombligo. Combina mini lipo láser del exceso graso y retiro de la piel sobrante, reposicionando los tejidos sin alterar el ombligo ni suturar músculos.",
+f:["Anestesia local, con incisión suprapúbica de unos 10 a 15 cm.","Ambulatorio: dura entre 3 y 4 horas.","Recomendado para flacidez leve y \"rollitos\" en el abdomen bajo.","Cicatriz discreta, similar a la de una cesárea, oculta bajo la ropa interior.","Actividad leve desde el día siguiente y rutina normal en 1 semana.","Resultados visibles a las 3 semanas; finales entre 4 y 6 meses.","Zonas: abdomen, espalda, cintura, derriel y recorte de piel abdominal inferior."],
+i:["Faja y tabla de cortesía.","10 masajes postoperatorios.","5 sesiones de curación y asepsia.","Valoración virtual gratuita.","Los medicamentos no están incluidos."],
+c:["Uso de faja y drenaje linfático.","Masajes completos, buena alimentación y asistir a las curaciones."],
+r:["Inflamación, moretones, dolor y acumulación de líquido (seroma).","Infección o mala cicatrización; cicatriz visible o gruesa.","Asimetrías o irregularidades.","Resultado distinto al esperado."]},
+{n:"Glúteos Hidrogel",s:"Mínimamente quirúrgico",
+d:"Procedimiento mínimamente quirúrgico que usa hidrogel inyectable para dar volumen y forma a los glúteos. Está compuesto de aminoácidos de bajo peso molecular, sin hormonas, grasas ni proteínas completas, y se adapta bien a los glúteos.",
+f:["Incluye 1 sesión de hidrogel.","Aporta volumen y ayuda a moldear la forma."],
+i:["Una sesión de aplicación de hidrogel."],
+c:["Durante 15 días: evitar alcohol, relaciones sexuales, comidas irritantes, sentarte o presionar la zona.","Seguir el tratamiento indicado por el profesional."],
+r:["El cuerpo puede rechazar el hidrogel (no es lo más común). Influyen la calidad del producto, la técnica y la respuesta de cada cuerpo.","Posibles problemas: infección, reacción alérgica o inflamatoria, desplazamiento (migración) del producto, bultos o deformidades.","Señales de alerta: dolor o inflamación persistente, enrojecimiento, calor, bultos, salida de líquido o pus, fiebre o malestar general. Si las notas, avisa de inmediato.","El tratamiento puede incluir antibióticos, antiinflamatorios, drenaje o retiro del producto."]},
+{n:"Alectomía",s:"Reducción de las alas de la nariz",
+d:"Procedimiento estético para reducir el ancho de las alas de la nariz y armonizar el rostro, retirando una pequeña porción de piel en la base de las alas.",
+f:["Procedimiento ambulatorio con anestesia local.","La cicatriz es pequeña y queda ubicada en el pliegue natural de la nariz.","Requiere valoración previa para saber si eres candidata."],
+i:["Valoración virtual gratuita."],
+c:["Mantener la zona limpia y seguir las curaciones indicadas.","Evitar el sol y no manipular ni golpear la zona.","Asistir a los controles."],
+r:["Inflamación, moretones, dolor o molestia.","Asimetrías o cicatriz visible.","Infección y cambios temporales de sensibilidad.","Resultado distinto al esperado."]},
+{n:"Lipopapada",s:"Definición del contorno mandibular",
+d:"Procedimiento estético que reduce el exceso de grasa localizada debajo del mentón, ayudando a definir la mandíbula y mejorar el contorno del cuello. Existen diferentes técnicas; la elección depende de la cantidad de grasa, la elasticidad de la piel y las características de cada paciente.",
+f:["Procedimiento ambulatorio de unos 30 minutos.","Se realiza con anestesia local, según la técnica indicada.","No todas las personas son candidatas: se requiere valoración previa con foto de perfil, con la cabeza ligeramente inclinada hacia abajo."],
+i:["Valoración virtual gratuita."],
+c:["Seguir las indicaciones de uso de faja o vendaje facial y los cuidados que te den.","Masajes y buena alimentación."],
+r:["Inflamación, moretones y sensibilidad.","Irregularidades, asimetrías o flacidez de la piel.","Infección y cambios temporales de sensibilidad.","Resultado distinto al esperado."]}];
+function ul(a){return "<ul>"+a.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>"}
+function infoHTML(p){return '<div class="info"><h3>'+p.n+'</h3><p>'+p.d+'</p><h4>Cómo es el procedimiento</h4>'+ul(p.f)+'<h4>Qué incluye</h4>'+ul(p.i)+'<h4>Cuidados que debes tener</h4>'+ul(p.c)+'<h4>Posibles riesgos y complicaciones</h4>'+ul(p.r)+'<p style="margin-top:10px;color:var(--mut)">'+COMUN+'</p></div>'}
+var $=function(i){return document.getElementById(i)};
+$("procs").innerHTML=PROCS.map(function(p){return '<label class="opt"><input type="checkbox" name="proc" value="'+p+'"><span>'+p+'</span></label>'}).join("");
+document.querySelectorAll('input[name="proc"]').forEach(function(c){c.onchange=function(){var h="";document.querySelectorAll('input[name="proc"]:checked').forEach(function(e){P.forEach(function(p){if(p.n===e.value)h+=infoHTML(p)})});$("infos").innerHTML=h}});
+var F={};
+$("slots").innerHTML=SL.map(function(s){return '<div class="ph"><img id="im'+s[0]+'" alt=""><div class="t">'+s[1]+(s[3]?' *':'')+'<small>'+s[2]+'</small></div><button type="button" data-k="'+s[0]+'">Subir</button><input type="file" accept="image/*" id="fi'+s[0]+'" hidden></div>'}).join("");
+document.querySelectorAll('input[name="proc"]').forEach(function(c){c.onchange=function(){var h="";document.querySelectorAll('input[name="proc"]:checked').forEach(function(e){P.forEach(function(p){if(p.n===e.value)h+=infoHTML(p)})});$("infos").innerHTML=h}});
+document.querySelectorAll("#slots button").forEach(function(b){b.onclick=function(){$("fi"+b.getAttribute("data-k")).click()}});
+function shrink(file,cb){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var m=1400,r=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext("2d").drawImage(img,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",0.85),c.width,c.height)};img.onerror=function(){cb(null)};img.src=u}
+SL.forEach(function(s){$("fi"+s[0]).onchange=function(e){var f=e.target.files[0];if(!f)return;shrink(f,function(d,w,h){if(!d){$("err").textContent="No pudimos leer esa foto. Intenta con otra.";return}$("err").textContent="";F[s[0]]={d:d,w:w,h:h};var im=$("im"+s[0]);im.src=d;im.style.display="block"})}});
+function v(i){return ($(i).value||"").trim()||"-"}
+function go(m,el){$("err").textContent=m;el.scrollIntoView({block:"center"})}
+function safe(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9]+/g,"_")}
+function clean(s){return String(s==null?"":s).replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[^\u0000-\u00FF]/g,"")}
+function buildPDF(ps,fecha){
+ var D=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),y=18,W=178;
+ function T(t,o){o=o||{};D.setFont("helvetica",o.b?"bold":"normal");D.setFontSize(o.s||10);D.setTextColor.apply(D,o.c||[40,30,35]);
+  D.splitTextToSize(clean(t),W).forEach(function(l){if(y>282){D.addPage();y=18}D.text(l,16,y);y+=(o.s||10)*0.45+1.2});y+=o.g||0}
+ function H(t){y+=3;if(y>270){D.addPage();y=18}D.setFillColor(246,228,234);D.rect(14,y-5,182,8,"F");T(t,{b:1,s:11,c:[150,50,80]});y+=1}
+ T("LUXURY BELLAS",{b:1,s:18,c:[181,84,110]});T("Solicitud de valoración virtual",{s:11,g:1});T("Fecha y hora: "+fecha,{b:1});
+ H("DATOS");[["Nombre",v("nombre")],["Ciudad",v("ciudad")],["Celular",v("tel")],["Edad",v("edad")],["Peso",v("pe")+" kg"],["Estatura",v("est")+" cm"]].forEach(function(x){T(x[0]+": "+x[1])});
+ H("PROCEDIMIENTO DE INTERÉS");T("Procedimientos: "+ps.join(", "),{b:1});T("Zona: "+v("zona"));T("Resultado esperado: "+v("result"));
+ H("SALUD");[["Alergia a medicamentos",v("aler")],["Enfermedades",v("enf")],["Embarazo o lactancia",v("emb")],["Procedimientos previos",v("prev")]].forEach(function(x){T(x[0]+": "+x[1])});
+ H("AUTORIZACIÓN");T("La paciente autoriza el uso de sus fotos y datos solo para su valoración, de forma confidencial.");
+ SL.forEach(function(s){var f=F[s[0]];if(!f)return;D.addPage();T("FOTO: "+s[1].toUpperCase()+" - "+v("nombre"),{b:1,s:11,c:[150,50,80]});y+=1;var r=Math.min(178/f.w,235/f.h);D.addImage(f.d,"JPEG",16,y,f.w*r,f.h*r)});
+ return D}
+var PF=null;
+$("sh2").onclick=function(ev){ev.preventDefault();if(PF&&navigator.canShare&&navigator.canShare({files:[PF]})){navigator.share({files:[PF],title:"Luxury Bellas"}).catch(function(e){if(!e||e.name!=="AbortError")$("why").textContent="No se pudo abrir el menú. Adjunta el PDF con el botón + en WhatsApp."})}else{$("why").textContent="Tu navegador no permite compartir archivos. Adjunta el PDF con el botón + en WhatsApp."}};
+$("send").onclick=function(ev){
+ ev.preventDefault();$("err").textContent="";
+ if(!$("nombre").value.trim()||!$("ciudad").value.trim()||!$("tel").value.trim())return go("Completa tu nombre, ciudad y celular.",$("nombre"));
+ if(!$("edad").value.trim()||!$("pe").value.trim()||!$("est").value.trim())return go("Completa tu edad, peso y estatura.",$("edad"));
+ if(!$("aler").value.trim()||!$("enf").value.trim())return go("Responde si eres alérgica a medicamentos y si tienes enfermedades.",$("aler"));
+ var ps=[].slice.call(document.querySelectorAll('input[name="proc"]:checked')).map(function(e){return e.value});
+ if(!ps.length)return go("Elige al menos un procedimiento.",$("procs"));
+ for(var i=0;i<3;i++){if(!F[SL[i][0]])return go("Falta la foto: "+SL[i][1]+".",$("slots"))}
+ if(ps.indexOf("Lipopapada")>-1&&!F.pp)return go("Para lipopapada sube la foto de perfil.",$("slots"));
+ if(!$("auto").checked)return go("Debes autorizar el uso de tus fotos y datos.",$("auto"));
+ var now=new Date(),D=buildPDF(ps,now.toLocaleString("es-CO")),name="Valoracion_"+safe(v("nombre"))+"_"+now.getFullYear()+("0"+(now.getMonth()+1)).slice(-2)+("0"+now.getDate()).slice(-2)+".pdf",f=new File([D.output("blob")],name,{type:"application/pdf"});
+ function fb(e){PF=f;$("why").textContent=e&&e.name?"(Motivo técnico: "+e.name+")":"";D.save(name);$("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Hola, soy "+v("nombre")+". Te envío mi PDF de valoración con mis datos y fotos.");$("dl").style.display="block";$("dl").scrollIntoView({behavior:"smooth"})}
+ if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Valoración Luxury Bellas",text:"Valoración de "+v("nombre")}).catch(function(e){if(!e||e.name!=="AbortError")fb(e)})}
+ else{fb()}
+};
+</script>
+</body>
+</html>
