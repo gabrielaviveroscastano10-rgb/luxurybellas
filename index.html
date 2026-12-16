@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Luxury Bellas – Consentimiento informado</title>
+<meta name="claude:search" content="Formulario de ingreso, historia clínica y consentimiento informado de LUXURY BELLAS, una estética en Cali. Quien lo llena elige procedimientos y lee su información, acepta o rechaza, firma con nombre y cédula, y envía un resumen y un PDF por WhatsApp. Diseño rosado para celular.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbf7f6;--card:#fff;--tx:#2b2326;--mut:#7a6a6f;--ac:#b5546e;--bd:#ead9de;--ok:#2f7d57;--no:#b3392f}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1618;--card:#2a2124;--tx:#f3e9ec;--mut:#b9a6ac;--ac:#e08aa3;--bd:#44343a;--ok:#6fcf9b;--no:#ff8f86}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+h1{font:600 26px/1.2 Georgia,serif;margin:8px 0 4px}.sub{color:var(--mut);margin:0 0 20px}
+section{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 12px;color:var(--ac)}
+label.l{display:block;font-size:14px;color:var(--mut);margin:10px 0 4px}
+input[type=text],input[type=date],input[type=tel],textarea{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:64px;resize:vertical}
+.yn{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px dashed var(--bd)}.yn:last-child{border:0}.yn>span{flex:1;font-size:15px}
+.pill{display:flex;gap:6px}.pill label{margin:0}.pill input,.opt input{display:none}
+.pill label span{display:inline-block;padding:6px 14px;border:1px solid var(--bd);border-radius:99px;font-size:14px;cursor:pointer;background:var(--bg)}
+.pill input:checked+span{background:var(--ac);color:#fff;border-color:var(--ac)}
+.opt{display:block;margin:0 0 8px}
+.opt span{display:block;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;font-size:15px;cursor:pointer;background:var(--bg)}
+.opt small{display:block;color:var(--mut);font-size:13px}
+.opt input:checked+span{border-color:var(--ac);background:var(--ac);color:#fff}.opt input:checked+span small{color:#fff}
+.terms{font-size:14px;color:var(--mut);padding-left:20px;margin:0 0 8px}.terms li{margin-bottom:6px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px}.chk input{margin-top:4px;width:20px;height:20px;flex:none}
+.btn{display:block;width:100%;text-align:center;padding:15px;border:0;border-radius:14px;background:#25a05a;color:#fff;font:600 17px -apple-system,sans-serif;cursor:pointer;text-decoration:none;margin-bottom:12px}
+.btn.b2{background:var(--ac)}
+.err{color:var(--no);font-size:14px;margin:10px 0;min-height:20px}.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.warn{background:var(--bg);border:1px solid var(--ac);border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px}
+.info{border:1px solid var(--ac);border-radius:14px;padding:14px;margin:0 0 14px;background:var(--bg);font-size:14.5px}
+.info h3{margin:0 0 6px;font-size:17px;color:var(--ac)}.info h4{margin:12px 0 4px;font-size:14px}.info ul{margin:0;padding-left:20px}.info li{margin-bottom:3px}.info p{margin:0 0 6px}
+#fin{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>💗 Luxury Bellas</h1>
+<p class="sub">Formulario de ingreso, historia clínica y consentimiento informado. Tu información es confidencial.</p>
+
+<section><h2>1. Datos personales</h2>
+<label class="l">Nombre completo</label><input type="text" id="nombre" autocomplete="name">
+<label class="l">Número de cédula</label><input type="text" id="doc" inputmode="numeric">
+<label class="l">Fecha de nacimiento</label><input type="date" id="nac">
+<label class="l">Edad</label><input type="text" id="edad" inputmode="numeric">
+<label class="l">Dirección</label><input type="text" id="dir">
+<label class="l">Ciudad</label><input type="text" id="ciudad">
+<label class="l">Número de celular</label><input type="tel" id="tel">
+<label class="l">Ocupación</label><input type="text" id="ocup">
+<label class="l">Contacto de emergencia y teléfono</label><input type="text" id="emer">
+</section>
+
+<section><h2>2. Procedimiento</h2>
+<label class="l" style="margin-top:0">¿Qué procedimiento deseas realizarte? Elige uno o varios y lee con calma la información que aparece.</label>
+<div id="procs"></div>
+<div id="infos"></div>
+<label class="l">¿Qué zona deseas tratar?</label><input type="text" id="zona">
+<div class="yn"><span>¿Es la primera vez que te realizas este procedimiento?</span><div class="pill" id="pv"></div></div>
+<label class="l">¿Qué resultado esperas obtener?</label><textarea id="result"></textarea>
+</section>
+
+<section><h2>3. Antecedentes médicos</h2><div id="med"></div>
+<label class="l">¿Padeces alguna otra enfermedad o condición? ¿Cuál?</label><textarea id="enf" placeholder="Si no, escribe: ninguna"></textarea></section>
+
+<section><h2>4. Alergias y medicamentos</h2><div id="ale"></div>
+<label class="l">¿Eres alérgica a algún medicamento? ¿Cuál?</label><input type="text" id="alerg" placeholder="Si no, escribe: ninguno">
+<label class="l">¿Qué medicamentos consumes actualmente?</label><input type="text" id="meds" placeholder="Si no, escribe: ninguno"></section>
+
+<section><h2>5. Antecedentes quirúrgicos</h2>
+<label class="l" style="margin-top:0">¿Te han realizado cirugías? ¿Cuáles y hace cuánto?</label><textarea id="cir" placeholder="Si no, escribe: ninguna"></textarea>
+<label class="l">¿Te has realizado procedimientos estéticos? ¿Cuáles?</label><textarea id="est"></textarea>
+<label class="l">¿Has tenido complicaciones anteriormente?</label><textarea id="comp"></textarea></section>
+
+<section><h2>6. Información adicional</h2><div id="adi"></div>
+<label class="l">¿Hay otra información médica que debamos conocer?</label><textarea id="otra"></textarea></section>
+
+<section><h2>7. Consentimiento informado</h2>
+<div class="warn">Nuestros procedimientos son estéticos, no son liposucciones. El 60 % del resultado depende de ti: masajes completos, buena alimentación y uso adecuado de la faja.</div>
+<p class="terms" style="padding:0">Declaro que el profesional me explicó: en qué consiste el procedimiento, su objetivo y beneficios, los riesgos y posibles complicaciones, las contraindicaciones, los cuidados antes y después, las alternativas (incluida no realizarlo) y los resultados esperados y sus limitaciones.</p>
+<ol class="terms" id="terms"></ol>
+<label class="l">Mi decisión</label><div id="dec"></div>
+<label class="l" id="motl" style="display:none">Si decides no continuar, cuéntanos el motivo</label><textarea id="motivo" style="display:none"></textarea></section>
+
+<section><h2>8. Política de reembolso</h2>
+<div class="warn">Solo se devuelve el dinero de tu cupo si tus exámenes médicos resultan alterados o anormales y contraindican el procedimiento. En los demás casos no hay devoluciones, pero sí podemos reprogramar o cambiar el procedimiento según disponibilidad.</div><div id="ref"></div></section>
+
+<section><h2>9. Firma</h2>
+<label class="chk" style="margin-top:0"><input type="checkbox" id="veraz"> <span>Confirmo que la información que proporcioné es verdadera, completa y actualizada.</span></label>
+<label class="l">Firma: escribe tu nombre completo</label><input type="text" id="fnom">
+<label class="l">Firma: escribe tu número de cédula</label><input type="text" id="fdoc" inputmode="numeric"></section>
+
+<p class="err" id="err"></p>
+<a class="btn" id="send" href="#" role="button">Terminar y enviar</a>
+
+<section id="fin"><h2>¡Último paso! Envía tus respuestas</h2>
+<p class="terms" style="padding:0">Para que todo quede registrado, haz estos dos pasos en orden:</p>
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener">1. Abrir WhatsApp y enviar mensaje</a>
+<a class="btn b2" id="pdf" href="#" role="button">2. Enviar mi PDF de respuestas</a>
+<p class="note">En el paso 2 se abrirá el menú de compartir de tu celular: elige WhatsApp y el chat de Luxury Bellas. Si tu celular no lo permite, el PDF se descargará y podrás adjuntarlo en el chat.<br><br>📸 Después, en ese mismo chat, envía las fotos: tu cédula, la zona a tratar de frente, lateral derecha, lateral izquierda y posterior (si aplica).</p></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+var WA="573145379968";
+var COMUN="Los resultados varían según cada paciente y no se pueden garantizar. El 60 % del resultado depende de tu compromiso: masajes completos, buena alimentación y uso adecuado de la faja. Valoración virtual gratuita y sin compromiso.";
+var P=[
+{n:"Mini Lipo Láser",s:"Mini extracción lipídica ambulatoria",
+d:"Procedimiento estético no quirúrgico (no es una liposucción) que elimina la grasa localizada en zonas pequeñas del cuerpo mediante una cánula delgada y láser frío. Además estimula la producción de colágeno y elastina, lo que ayuda a mejorar la firmeza de la piel.",
+f:["Duración aproximada: 30 minutos por zona.","Se realiza con anestesia local.","Permite extraer hasta 500 ml por zona, sin cirugías mayores.","Puedes retomar tus actividades el mismo día.","La cicatriz resultante es muy pequeña.","Zonas: abdomen completo, espalda completa, cintura y derriel."],
+i:["Faja postquirúrgica y tabla de cortesía.","Valoración virtual gratuita (videollamada o fotos).","Los medicamentos no están incluidos."],
+c:["Descanso inicial y analgésicos si se requieren.","Uso adecuado de la faja.","Masajes postoperatorios completos (drenaje y moldeado) y buena alimentación."],
+r:["Inflamación, moretones, dolor y sensibilidad en la zona.","Irregularidades o asimetrías.","Infección, cambios temporales de la sensibilidad de la piel.","Resultado distinto al esperado."]},
+{n:"Mini Endolyse Reductor",s:"No quirúrgico",
+d:"Tratamiento láser mínimamente invasivo que retira grasa localizada y tensa la piel. Se introduce una fibra láser muy delgada bajo la piel para estimular el colágeno y mejorar la firmeza.",
+f:["No requiere cirugía.","Sin exámenes ni incapacidad.","Elimina grasa localizada y mejora la flacidez.","Zonas: abdomen completo, espalda completa y cintura."],
+i:["2 sesiones de drenaje linfático.","2 sesiones de cavitación.","1 sesión con lámpara infrarroja.","2 sesiones de manta térmica.","2 sesiones de maderoterapia."],
+c:["Los masajes son obligatorios: puedes hacerlos en la estética o con quien elijas.","Buena alimentación e hidratación durante el proceso."],
+r:["Enrojecimiento, inflamación, moretones o sensibilidad.","Molestia o quemadura superficial (poco frecuente).","Infección (poco frecuente) y resultado distinto al esperado."]},
+{n:"MiniDermo",s:"Recorte de piel + moldeo",
+d:"Procedimiento mínimamente invasivo enfocado en eliminar el exceso de piel y grasa de la parte baja del abdomen, principalmente debajo del ombligo. Combina mini lipo láser del exceso graso y retiro de la piel sobrante, reposicionando los tejidos sin alterar el ombligo ni suturar músculos.",
+f:["Anestesia local, con incisión suprapúbica de unos 10 a 15 cm.","Ambulatorio: dura entre 3 y 4 horas.","Recomendado para flacidez leve y \"rollitos\" en el abdomen bajo.","Cicatriz discreta, similar a la de una cesárea, oculta bajo la ropa interior.","Actividad leve desde el día siguiente y rutina normal en 1 semana.","Resultados visibles a las 3 semanas; finales entre 4 y 6 meses.","Zonas: abdomen, espalda, cintura, derriel y recorte de piel abdominal inferior."],
+i:["Faja y tabla de cortesía.","10 masajes postoperatorios.","5 sesiones de curación y asepsia.","Valoración virtual gratuita.","Los medicamentos no están incluidos."],
+c:["Uso de faja y drenaje linfático.","Masajes completos, buena alimentación y asistir a las curaciones."],
+r:["Inflamación, moretones, dolor y acumulación de líquido (seroma).","Infección o mala cicatrización; cicatriz visible o gruesa.","Asimetrías o irregularidades.","Resultado distinto al esperado."]},
+{n:"Glúteos Hidrogel",s:"Mínimamente quirúrgico",
+d:"Procedimiento mínimamente quirúrgico que usa hidrogel inyectable para dar volumen y forma a los glúteos. Está compuesto de aminoácidos de bajo peso molecular, sin hormonas, grasas ni proteínas completas, y se adapta bien a los glúteos.",
+f:["Incluye 1 sesión de hidrogel.","Aporta volumen y ayuda a moldear la forma."],
+i:["Una sesión de aplicación de hidrogel."],
+c:["Durante 15 días: evitar alcohol, relaciones sexuales, comidas irritantes, sentarte o presionar la zona.","Seguir el tratamiento indicado por el profesional."],
+r:["El cuerpo puede rechazar el hidrogel (no es lo más común). Influyen la calidad del producto, la técnica y la respuesta de cada cuerpo.","Posibles problemas: infección, reacción alérgica o inflamatoria, desplazamiento (migración) del producto, bultos o deformidades.","Señales de alerta: dolor o inflamación persistente, enrojecimiento, calor, bultos, salida de líquido o pus, fiebre o malestar general. Si las notas, avisa de inmediato.","El tratamiento puede incluir antibióticos, antiinflamatorios, drenaje o retiro del producto."]},
+{n:"Alectomía",s:"Reducción de las alas de la nariz",
+d:"Procedimiento estético para reducir el ancho de las alas de la nariz y armonizar el rostro, retirando una pequeña porción de piel en la base de las alas.",
+f:["Procedimiento ambulatorio con anestesia local.","La cicatriz es pequeña y queda ubicada en el pliegue natural de la nariz.","Requiere valoración previa para saber si eres candidata."],
+i:["Valoración virtual gratuita."],
+c:["Mantener la zona limpia y seguir las curaciones indicadas.","Evitar el sol y no manipular ni golpear la zona.","Asistir a los controles."],
+r:["Inflamación, moretones, dolor o molestia.","Asimetrías o cicatriz visible.","Infección y cambios temporales de sensibilidad.","Resultado distinto al esperado."]},
+{n:"Lipopapada",s:"Definición del contorno mandibular",
+d:"Procedimiento estético que reduce el exceso de grasa localizada debajo del mentón, ayudando a definir la mandíbula y mejorar el contorno del cuello. Existen diferentes técnicas; la elección depende de la cantidad de grasa, la elasticidad de la piel y las características de cada paciente.",
+f:["Procedimiento ambulatorio de unos 30 minutos.","Se realiza con anestesia local, según la técnica indicada.","No todas las personas son candidatas: se requiere valoración previa con foto de perfil, con la cabeza ligeramente inclinada hacia abajo."],
+i:["Valoración virtual gratuita."],
+c:["Seguir las indicaciones de uso de faja o vendaje facial y los cuidados que te den.","Masajes y buena alimentación."],
+r:["Inflamación, moretones y sensibilidad.","Irregularidades, asimetrías o flacidez de la piel.","Infección y cambios temporales de sensibilidad.","Resultado distinto al esperado."]}];
+var TERMS=["Pude hacer preguntas y resolver mis inquietudes.","Informé de forma veraz mis antecedentes médicos, alergias, medicamentos y procedimientos previos.","Entiendo que los resultados varían según cada paciente y que ningún procedimiento estético garantiza resultados exactos.","Me comprometo a seguir las recomendaciones y cuidados indicados.","Informaré oportunamente cualquier síntoma, reacción o complicación.","Puedo retirar mi consentimiento y suspender el procedimiento, sin perjuicio de las medidas necesarias para proteger mi salud.","Autorizo el procedimiento solo después de haber recibido la información y de aceptar de forma libre y voluntaria."];
+var MED=["¿Tienes hipertensión arterial?","¿Tienes diabetes?","¿Tienes problemas cardíacos?","¿Tienes problemas de coagulación?","¿Has sufrido trombosis o embolia?","¿Tienes alguna enfermedad de la tiroides?"];
+var ALE=["¿Eres alérgica a anestésicos?","¿Consumes anticoagulantes?","¿Has presentado alguna reacción a la anestesia?"];
+var ADI=["¿Estás embarazada?","¿Estás en periodo de lactancia?","¿Consumes cigarrillo o vapeadores?","¿Consumes bebidas alcohólicas?"];
+var DEC=["SÍ ACEPTO la realización del procedimiento, después de haber recibido y comprendido la información","NO ACEPTO la realización del procedimiento","Solicito más información antes de decidir"];
+var REF=["SÍ, ACEPTO la política de reembolso","NO, NO ACEPTO la política de reembolso"];
+var $=function(i){return document.getElementById(i)};
+function yn(l,p){return l.map(function(q,i){return '<div class="yn"><span>'+q+'</span><div class="pill" data-n="'+p+i+'"></div></div>'}).join("")}
+function pills(){document.querySelectorAll(".pill").forEach(function(p){var n=p.getAttribute("data-n");p.innerHTML='<label><input type="radio" name="'+n+'" value="Sí"><span>Sí</span></label><label><input type="radio" name="'+n+'" value="No"><span>No</span></label>'})}
+$("pv").setAttribute("data-n","pv");$("med").innerHTML=yn(MED,"m");$("ale").innerHTML=yn(ALE,"a");$("adi").innerHTML=yn(ADI,"d");pills();
+$("procs").innerHTML=P.map(function(p,i){return '<label class="opt"><input type="checkbox" name="proc" value="'+i+'"><span>'+p.n+'<small>'+p.s+'</small></span></label>'}).join("");
+function ul(a){return "<ul>"+a.map(function(x){return "<li>"+x+"</li>"}).join("")+"</ul>"}
+function infoHTML(i){var p=P[i];return '<div class="info" id="info'+i+'"><h3>'+p.n+'</h3><p>'+p.d+'</p><h4>Cómo es el procedimiento</h4>'+ul(p.f)+'<h4>Qué incluye</h4>'+ul(p.i)+'<h4>Cuidados que debes tener</h4>'+ul(p.c)+'<h4>Posibles riesgos y complicaciones</h4>'+ul(p.r)+'<p style="margin-top:10px;color:var(--mut)">'+COMUN+'</p><label class="chk"><input type="checkbox" id="rd'+i+'"> <span>Leí y entendí la información de <b>'+p.n+'</b>.</span></label></div>'}
+document.querySelectorAll('input[name="proc"]').forEach(function(c){c.onchange=function(){var s=document.querySelectorAll('input[name="proc"]:checked'),h="";s.forEach(function(e){h+=infoHTML(e.value)});var keep={};P.forEach(function(_,i){if($("rd"+i))keep[i]=$("rd"+i).checked});$("infos").innerHTML=h;for(var k in keep)if($("rd"+k))$("rd"+k).checked=keep[k]}});
+$("terms").innerHTML=TERMS.map(function(t){return "<li>"+t+"</li>"}).join("");
+function radios(l,n){return l.map(function(t){return '<label class="opt"><input type="radio" name="'+n+'" value="'+t+'"><span>'+t+'</span></label>'}).join("")}
+$("dec").innerHTML=radios(DEC,"dec");$("ref").innerHTML=radios(REF,"ref");
+document.querySelectorAll('input[name="dec"]').forEach(function(r){r.onchange=function(){var s=r.value.indexOf("NO ACEPTO")===0;$("motivo").style.display=s?"block":"none";$("motl").style.display=s?"block":"none"}});
+function ch(n){var e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null}
+function v(i){return ($(i).value||"").trim()||"-"}
+function go(m,el){$("err").textContent=m;el.scrollIntoView({block:"center"})}
+function sel(){return [].slice.call(document.querySelectorAll('input[name="proc"]:checked')).map(function(e){return +e.value})}
+var R=null;
+function qa(list,pre){return list.map(function(q,i){return [q,ch(pre+i)]})}
+function collect(){
+ var ps=sel(),now=new Date();
+ return {cod:"BE-"+now.getFullYear()+("0"+(now.getMonth()+1)).slice(-2)+("0"+now.getDate()).slice(-2)+"-"+("0"+now.getHours()).slice(-2)+("0"+now.getMinutes()).slice(-2)+("0"+now.getSeconds()).slice(-2),fecha:now.toLocaleString("es-CO"),ps:ps,
+ datos:[["Nombre",v("nombre")],["Cédula",v("doc")],["Nacimiento",v("nac")],["Edad",v("edad")],["Dirección",v("dir")],["Ciudad",v("ciudad")],["Celular",v("tel")],["Ocupación",v("ocup")],["Emergencia",v("emer")]],
+ proc:[["Zona a tratar",v("zona")],["Primera vez",ch("pv")],["Resultado esperado",v("result")]],
+ med:qa(MED,"m").concat([["Otra enfermedad o condición",v("enf")]]),
+ ale:qa(ALE,"a").concat([["Alergia a medicamentos",v("alerg")],["Medicamentos actuales",v("meds")]]),
+ cir:[["Cirugías",v("cir")],["Procedimientos estéticos",v("est")],["Complicaciones",v("comp")]],
+ adi:qa(ADI,"d").concat([["Otra información",v("otra")]]),
+ dec:ch("dec"),mot:v("motivo"),ref:ch("ref"),fnom:v("fnom"),fdoc:v("fdoc")}
+}
+function waText(r){
+ function L(a){return a.map(function(x){return x[0]+": "+x[1]}).join("\n")}
+ return "*LUXURY BELLAS - CONSENTIMIENTO INFORMADO*\nRegistro: "+r.cod+"\nFecha: "+r.fecha+"\n\n*DATOS PERSONALES*\n"+L(r.datos)+"\n\n*PROCEDIMIENTOS*\nDesea: "+r.ps.map(function(i){return P[i].n}).join(", ")+"\n"+L(r.proc)+"\nLeyó y entendió la información de: "+r.ps.map(function(i){return P[i].n}).join(", ")+"\n\n*ANTECEDENTES MÉDICOS*\n"+L(r.med)+"\n\n*ALERGIAS Y MEDICAMENTOS*\n"+L(r.ale)+"\n\n*QUIRÚRGICOS*\n"+L(r.cir)+"\n\n*INFORMACIÓN ADICIONAL*\n"+L(r.adi)+"\n\n*DECISIÓN*\n"+r.dec+(r.dec.indexOf("NO ACEPTO")===0?"\nMotivo: "+r.mot:"")+"\n\n*REEMBOLSO*\n"+r.ref+"\n\n*FIRMA:* "+r.fnom+" - C.C. "+r.fdoc+"\nConfirma que la información es verdadera.\n\n(A continuación envío mi PDF y mis fotos.)"
+}
+$("send").onclick=function(ev){
+ ev.preventDefault();$("err").textContent="";
+ if(!$("nombre").value.trim()||!$("doc").value.trim()||!$("tel").value.trim())return go("Completa tu nombre, cédula y celular.",$("nombre"));
+ var ps=sel();if(!ps.length)return go("Elige al menos un procedimiento.",$("procs"));
+ for(var k=0;k<ps.length;k++){if(!$("rd"+ps[k]).checked)return go("Marca que leíste la información de "+P[ps[k]].n+".",$("rd"+ps[k]))}
+ var pl=document.querySelectorAll(".pill");for(var i=0;i<pl.length;i++){if(!ch(pl[i].getAttribute("data-n")))return go("Responde todas las preguntas de Sí o No.",pl[i])}
+ if(!ch("dec"))return go("Indica tu decisión en el consentimiento.",$("dec"));
+ if(!ch("ref"))return go("Responde sobre la política de reembolso.",$("ref"));
+ if(!$("veraz").checked)return go("Confirma que tu información es verdadera.",$("veraz"));
+ if(!$("fnom").value.trim()||!$("fdoc").value.trim())return go("Escribe tu nombre completo y cédula como firma.",$("fnom"));
+ R=collect();
+ $("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(waText(R));
+ $("fin").style.display="block";$("fin").scrollIntoView({behavior:"smooth"});
+};
+function clean(s){return String(s==null?"":s).replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[–—]/g,"-").replace(/…/g,"...").replace(/[^\u0000-\u00FF]/g,"")}
+function buildPDF(r){
+ var D=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),y=18,W=178;
+ function pg(h){if(y+h>282){D.addPage();y=18}}
+ function T(t,o){o=o||{};D.setFont("helvetica",o.b?"bold":"normal");D.setFontSize(o.s||10);D.setTextColor.apply(D,o.c||[40,30,35]);
+  var ls=D.splitTextToSize(clean(t),W-(o.x||0));ls.forEach(function(l){pg(5.2);D.text(l,16+(o.x||0),y);y+=(o.s||10)*0.45+1.2});y+=o.g||0}
+ function H(t){y+=3;pg(12);D.setFillColor(246,228,234);D.rect(14,y-5,182,8,"F");T(t,{b:1,s:11,c:[150,50,80]});y+=1}
+ function KV(a){a.forEach(function(x){T(x[0]+": "+(x[1]||"-"),{})})}
+ T("LUXURY BELLAS",{b:1,s:18,c:[181,84,110]});
+ T("Consentimiento informado, historia clínica y aceptación de procedimiento",{s:10,g:1});
+ T("Registro: "+r.cod+"   |   Fecha y hora: "+r.fecha,{b:1,s:10});
+ H("1. DATOS PERSONALES");KV(r.datos);
+ H("2. PROCEDIMIENTO SOLICITADO");T("Procedimientos: "+r.ps.map(function(i){return P[i].n}).join(", "),{b:1});KV(r.proc);
+ H("3. ANTECEDENTES MÉDICOS");KV(r.med);
+ H("4. ALERGIAS Y MEDICAMENTOS");KV(r.ale);
+ H("5. ANTECEDENTES QUIRÚRGICOS");KV(r.cir);
+ H("6. INFORMACIÓN ADICIONAL");KV(r.adi);
+ H("7. INFORMACIÓN QUE LA PACIENTE LEYÓ Y ENTENDIÓ");
+ r.ps.forEach(function(i){var p=P[i];T(p.n+" ("+p.s+")",{b:1,s:11});T(p.d);
+  [["Cómo es el procedimiento",p.f],["Qué incluye",p.i],["Cuidados",p.c],["Posibles riesgos y complicaciones",p.r]].forEach(function(s){T(s[0],{b:1});s[1].forEach(function(x){T("- "+x,{x:3})})});
+  T(COMUN,{s:9,c:[110,100,105]});T("La paciente confirmó: Leí y entendí la información de "+p.n+". (SÍ)",{b:1,g:2})});
+ H("8. DECLARACIÓN DE CONSENTIMIENTO");
+ T("La paciente declara que el profesional le explicó en qué consiste el procedimiento, su objetivo y beneficios, los riesgos y posibles complicaciones, las contraindicaciones, los cuidados antes y después, las alternativas (incluida no realizarlo) y los resultados esperados y sus limitaciones.");
+ TERMS.forEach(function(t,i){T((i+1)+". "+t,{x:3})});
+ T("DECISIÓN DE LA PACIENTE: "+r.dec,{b:1,g:1});if(r.dec.indexOf("NO ACEPTO")===0)T("Motivo: "+r.mot);
+ H("9. POLÍTICA DE REEMBOLSO");
+ T("Solo se devuelve el dinero del cupo si los exámenes médicos resultan alterados o anormales y contraindican el procedimiento. En los demás casos no hay devoluciones, pero se puede reprogramar o cambiar el procedimiento según disponibilidad.");
+ T("RESPUESTA DE LA PACIENTE: "+r.ref,{b:1});
+ H("10. FIRMA ELECTRÓNICA");
+ T("La paciente confirma que la información proporcionada es verdadera, completa y actualizada.");
+ T("Firmado electrónicamente por: "+r.fnom,{b:1,s:12});T("Cédula de ciudadanía: "+r.fdoc,{b:1,s:11});T("Fecha y hora: "+r.fecha+"   Registro: "+r.cod);
+ var n=D.getNumberOfPages();for(var i=1;i<=n;i++){D.setPage(i);D.setFontSize(8);D.setTextColor(130,120,125);D.text("Luxury Bellas - "+r.cod+" - Página "+i+" de "+n,16,290)}
+ return D}
+$("pdf").onclick=function(ev){
+ ev.preventDefault();if(!R)return;
+ var D=buildPDF(R),name="Consentimiento_"+clean(R.fnom).replace(/\s+/g,"_")+"_"+R.cod+".pdf",blob=D.output("blob"),f=new File([blob],name,{type:"application/pdf"});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Consentimiento Luxury Bellas",text:"Consentimiento informado de "+R.fnom+" ("+R.cod+")"}).catch(function(){})}
+ else{D.save(name)}
+};
+</script>
+</body>
+</html>
