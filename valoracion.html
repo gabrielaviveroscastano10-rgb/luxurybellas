@@ -146,7 +146,7 @@ function buildPDF(ps,fecha){
  H("PROCEDIMIENTO DE INTERÉS");T("Procedimientos: "+ps.join(", "),{b:1});T("Zona: "+v("zona"));T("Resultado esperado: "+v("result"));
  H("SALUD");[["Alergia a medicamentos",v("aler")],["Enfermedades",v("enf")],["Embarazo o lactancia",v("emb")],["Procedimientos previos",v("prev")]].forEach(function(x){T(x[0]+": "+x[1])});
  H("AUTORIZACIÓN");T("La paciente autoriza el uso de sus fotos y datos solo para su valoración, de forma confidencial.");
- SL.forEach(function(s){var f=F[s[0]];if(!f)return;D.addPage();T("FOTO: "+s[1].toUpperCase()+" - "+v("nombre"),{b:1,s:11,c:[150,50,80]});y+=1;var r=Math.min(178/f.w,235/f.h);D.addImage(f.d,"JPEG",16,y,f.w*r,f.h*r)});
+ SL.forEach(function(s){var f=F[s[0]];if(!f)return;D.addPage();y=18;T("FOTO: "+s[1].toUpperCase()+" - "+v("nombre"),{b:1,s:11,c:[150,50,80]});y+=1;var r=Math.min(178/f.w,(282-y)/f.h);D.addImage(f.d,"JPEG",16,y,f.w*r,f.h*r)});
  return D}
 var PF=null;
 $("sh2").onclick=function(ev){ev.preventDefault();if(PF&&navigator.canShare&&navigator.canShare({files:[PF]})){navigator.share({files:[PF],title:"Luxury Bellas"}).catch(function(e){if(!e||e.name!=="AbortError")$("why").textContent="No se pudo abrir el menú. Adjunta el PDF con el botón + en WhatsApp."})}else{$("why").textContent="Tu navegador no permite compartir archivos. Adjunta el PDF con el botón + en WhatsApp."}};
