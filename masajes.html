@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Luxury Bellas | Masajes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7e8ed">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap">
+<style>
+:root{--pink:#f6e6eb;--rose:#b66f87;--deep:#754557;--gold:#c4a36b;--ink:#493943;--mut:#8e7d85;--line:#f0e5e9;--ok:#4f8a63;--no:#b3392f;--sh:0 10px 30px rgba(105,65,82,.08);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fcf8f9;color:var(--ink);font:15px/1.45 'DM Sans',-apple-system,sans-serif}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 110px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:12px}.mark{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#f4dce4,#fff);border:1px solid #e9cbd5;color:var(--deep);display:grid;place-items:center;font:18px 'Playfair Display',serif;flex:none}
+.top small{font-size:9px;letter-spacing:1.7px;color:var(--gold);font-weight:700}.top h1{font:600 22px 'Playfair Display',serif;margin:0}.top #st{margin-left:auto;font-size:11px;color:var(--mut);text-align:right}
+h3{font:600 17px 'Playfair Display',serif;margin:16px 0 8px;color:var(--deep)}
+.card,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh);padding:13px;margin:10px 0}.card small,.mut{color:var(--mut)}.card small{display:block}
+label{display:grid;gap:4px;font-size:12px;font-weight:600;color:#725c66;margin:8px 0}
+input,select,textarea{width:100%;border:1px solid #eadde2;border-radius:10px;padding:10px 12px;background:#fffdfd;color:var(--ink);font:15px 'DM Sans',sans-serif;outline:none}
+textarea{min-height:60px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{display:block;width:100%;border:0;border-radius:11px;padding:12px;background:linear-gradient(110deg,#b8758e,#925b72);color:#fff;font:600 14px 'DM Sans',sans-serif;cursor:pointer;margin:8px 0;text-align:center}
+.btn.o{background:#f7edf1;color:var(--deep);border:1px solid #f0dfe5}.btn.r{background:#fff;color:var(--no);border:1px solid #efc9c5}.btn.s{padding:9px;font-size:13px;margin:4px 0}.btn.g{background:var(--ok)}.btn.n{background:var(--no)}
+.bar{display:flex;align-items:center;justify-content:space-between;margin:6px 0}.bar b{font:600 18px 'Playfair Display',serif;text-align:center}.bar button{border:1px solid var(--line);background:#fff;color:var(--deep);border-radius:10px;width:42px;height:38px;font-size:20px;cursor:pointer}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:2px 9px;background:#f6edda;color:#8a6d2f;white-space:nowrap}.tag.g{background:#e8f3ec;color:var(--ok)}.tag.n{background:#fbe7e5;color:var(--no)}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:8px}.warn{background:var(--pink);border-radius:12px;padding:10px 12px;margin:8px 0}
+.ses{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}.se{border:1px solid var(--line);border-radius:12px;padding:5px;text-align:center;background:#fff}
+.se button{width:100%;height:42px;border:0;border-radius:9px;background:#f7edf1;color:var(--deep);font:700 17px 'DM Sans',sans-serif;cursor:pointer}.se.ok button{background:var(--ok);color:#fff}.se.no button{background:var(--no);color:#fff}
+.dl{position:relative;font-size:11px;color:var(--mut);margin-top:4px;min-height:16px}.dl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;font-size:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.seg button{border:1px solid var(--line);background:#fff;color:#806c75;border-radius:10px;padding:9px;font:600 13px 'DM Sans',sans-serif;cursor:pointer}.seg button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+.ph{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ph div{position:relative}.ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;background:var(--pink);display:block}.ph button{position:absolute;top:6px;right:6px;border:0;border-radius:50%;width:28px;height:28px;background:rgba(255,255,255,.9);cursor:pointer}
+.ck{display:flex;gap:8px;align-items:center;margin-top:24px}.ck input{width:auto}
+.av{width:46px;height:46px;border-radius:50%;background:#ead1da;color:var(--deep);display:grid;place-items:center;font:600 17px 'Playfair Display',serif;flex:none}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#fff;border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:10}
+nav button{flex:1;border:0;background:none;color:#806c75;padding:7px 2px;font:600 11px 'DM Sans',sans-serif;cursor:pointer}nav button span{display:block;font-size:19px}nav button.on{color:var(--deep);background:#f3e0e7;border-radius:12px}
+.md{position:fixed;inset:0;background:rgba(60,35,45,.45);z-index:20;overflow:auto}.md[hidden]{display:none}.sheet{background:#fffdfd;max-width:520px;margin:14px auto;border-radius:18px;padding:14px 14px 22px}
+.mh{display:flex;justify-content:space-between;align-items:center}.mh b{font:600 19px 'Playfair Display',serif}.mh button{border:0;background:var(--pink);color:var(--deep);width:36px;height:36px;border-radius:50%;cursor:pointer}
+.tot{background:var(--pink);border-radius:12px;padding:10px 12px}.tot div{display:flex;justify-content:space-between}.n2{color:var(--no)}.g2{color:var(--ok)}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#3a2a31;color:#fff;padding:10px 16px;border-radius:20px;opacity:0;transition:.2s;z-index:40;pointer-events:none;max-width:90%;text-align:center}.toast.on{opacity:1}
+.lg{position:fixed;inset:0;background:linear-gradient(160deg,#fff,#f7e8ed);z-index:50;display:grid;place-items:center;padding:16px}.lg[hidden]{display:none}.lgc{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:26px 22px;width:100%;max-width:380px;text-align:center}.lgc label{text-align:left}
+.cf{position:fixed;top:0;left:0;right:0;background:#b3392f;color:#fff;padding:12px;text-align:center;z-index:60}.cf[hidden]{display:none}.cf button{margin-left:8px;border:0;border-radius:8px;padding:5px 10px}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="top"><div class="mark">LB</div><div><small>LUXURY BELLAS</small><h1 id="pt"></h1></div><span id="st"></span></div><main id="v"></main></div>
+<nav id="nav"></nav>
+<div class="md" id="md" hidden><div class="sheet" id="sh"></div></div>
+<div class="toast" id="tt"></div>
+<div class="lg" id="lg"><div class="lgc"><div class="mark" style="margin:0 auto 12px">LB</div><small style="color:var(--gold);letter-spacing:2px;font-weight:700;font-size:10px">SEGUIMIENTO DE MASAJES</small><h2 style="font:600 25px 'Playfair Display',serif;margin:6px 0 14px">Luxury Bellas</h2><label>Correo<input id="le" type="email" autocomplete="username"></label><label>Contraseña<input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"></label><button class="btn" onclick="login()">Entrar</button><p class="n2" id="lm" style="min-height:20px;margin:6px 0 0">Cargando…</p></div></div>
+<div class="cf" id="cf" hidden>⚠ Se detectaron cambios hechos desde otro dispositivo. Tus últimos cambios en este no se guardaron. <button onclick="location.reload()">Recargar</button></div>
+<script>
+var KEY="lb_masajes_v1",DEF={pr:{d:300000,m:600000},pac:[]};
+var S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.pac)S=JSON.parse(JSON.stringify(DEF));
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pad(n){return n<10?"0"+n:""+n}function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+var DS=["dom","lun","mar","mié","jue","vie","sáb"],MS=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+function pd(s){var a=s.split("-");return new Date(+a[0],a[1]-1,+a[2])}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+var TODAY=iso(new Date());
+function addD(s,n){var d=pd(s);d.setDate(d.getDate()+n);return iso(d)}
+function nw(s){var r=addD(s,1);while(pd(r).getDay()===0)r=addD(r,1);return r}
+function fd(s){if(!s)return"";var d=pd(s);return d.getDate()+" "+MS[d.getMonth()]}
+function fdl(s){var d=pd(s);return DS[d.getDay()]+" "+d.getDate()+" "+MS[d.getMonth()]+" "+d.getFullYear()}
+function $$(n){return "$"+Math.round(n||0).toLocaleString("es-CO")}
+function per(t){return(t==="Drenaje"?S.pr.d:S.pr.m)/10}
+function ini(n){return(n||"?").split(" ").filter(Boolean).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase()}
+function toast(t){var e=$("tt");e.textContent=t;e.className="toast on";setTimeout(function(){e.className="toast"},2400)}
+function mkB(t,n,start,precio){var s=[],d=start;if(pd(d).getDay()===0)d=addD(d,1);for(var i=0;i<n;i++){s.push({f:d,e:""});d=nw(d)}return{id:uid(),t:t,n:n,precio:precio,pag:false,fin:false,sess:s}}
+function gp(id){return S.pac.find(function(p){return p.id===id})}
+function gb(p,id){return p.bl.find(function(b){return b.id===id})}
+function lastD(p){var m="";p.bl.forEach(function(b){b.sess.forEach(function(s){if(s.f&&s.f>m)m=s.f})});return m}
+function startFor(p){var l=lastD(p),s=l?nw(l):TODAY;return s<TODAY?TODAY:s}
+function okc(b){return b.sess.filter(function(s){return s.e==="ok"}).length}
+var T="hoy",VD=TODAY,PID=null,PF="act",AD=null;
+var TT={hoy:"Agenda de masajes",pac:"Pacientes",det:"Paciente",pre:"Precios"};
+function render(){
+ var on=T==="det"?"pac":T;
+ $("nav").innerHTML=[["hoy","▦","Hoy"],["pac","♡","Pacientes"],["pre","$","Precios"]].map(function(t){return '<button class="'+(on===t[0]?"on":"")+'" onclick="T=\''+t[0]+'\';render();window.scrollTo(0,0)"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join("");
+ $("pt").textContent=TT[T];$("v").innerHTML={hoy:vHoy,pac:vPac,det:vDet,pre:vPre}[T]();loadTh()}
+function openM(h){$("sh").innerHTML=h;$("md").hidden=false;loadTh()}function closeM(){$("md").hidden=true;render()}
+/* ---------- HOY ---------- */
+function vd(n){VD=addD(VD,n);render()}
+function hcard(x,late){var p=x.p,b=x.b,s=x.s;
+ return '<div class="card"><div onclick="openP(\''+p.id+'\')" style="cursor:pointer"><b>'+(late?fd(s.f)+' · ':'')+esc(p.hora||"--:--")+' · '+esc(p.n)+'</b><small>Masajes de '+b.t.toLowerCase()+' · sesión '+(x.i+1)+' de '+b.n+' · lleva '+okc(b)+' asistidas</small></div><div class="two"><button class="btn s '+(s.e==="ok"?"g":"o")+'" onclick="mk(\''+p.id+'\',\''+b.id+'\','+x.i+',\'ok\')">✔ Vino</button><button class="btn s '+(s.e==="no"?"n":"o")+'" onclick="mk(\''+p.id+'\',\''+b.id+'\','+x.i+',\'no\')">✗ Faltó</button></div></div>'}
+function vHoy(){var it=[],od=[];
+ S.pac.forEach(function(p){if(p.fin)return;p.bl.forEach(function(b){b.sess.forEach(function(s,i){if(s.f===VD)it.push({p:p,b:b,s:s,i:i});else if(!b.fin&&s.e===""&&s.f&&s.f<TODAY)od.push({p:p,b:b,s:s,i:i})})})});
+ it.sort(function(a,c){return(a.p.hora||"")<(c.p.hora||"")?-1:1});
+ var h='<div class="bar"><button onclick="vd(-1)">‹</button><b>'+(VD===TODAY?"Hoy · ":"")+fdl(VD)+'</b><button onclick="vd(1)">›</button></div>'+(VD!==TODAY?'<button class="btn o s" onclick="VD=TODAY;render()">Ir a hoy</button>':'');
+ h+='<div class="warn"><b>'+it.length+'</b> '+(it.length===1?"paciente":"pacientes")+' este día</div>';
+ if(!it.length)h+='<p class="mut">No tienes pacientes agendadas este día.</p>';
+ it.forEach(function(x){h+=hcard(x)});
+ if(VD===TODAY&&od.length){h+='<h3>Sin marcar de días anteriores</h3>';od.sort(function(a,c){return a.s.f<c.s.f?-1:1}).forEach(function(x){h+=hcard(x,true)})}
+ return h+'<button class="btn" onclick="qp()">+ Nueva paciente</button>'}
+function mk(pid,bid,i,v){var s=gb(gp(pid),bid).sess[i];s.e=s.e===v?"":v;if(s.e&&!s.f)s.f=TODAY;save();render()}
+function openP(id){PID=id;T="det";render();window.scrollTo(0,0)}
+/* ---------- PACIENTES ---------- */
+function vPac(){var h='<div class="seg"><button class="'+(PF==="act"?"on":"")+'" onclick="PF=\'act\';render()">En tratamiento</button><button class="'+(PF==="fin"?"on":"")+'" onclick="PF=\'fin\';render()">Finalizadas</button></div><input placeholder="🔍 Buscar por nombre o cédula" oninput="$(\'pl\').innerHTML=lp(this.value)"><div id="pl">'+lp("")+'</div><button class="btn" onclick="qp()">+ Nueva paciente</button>';return h}
+function tp(p){var t=0,g=0;p.bl.forEach(function(b){t+=b.precio;if(b.pag)g+=b.precio});return{t:t,g:g}}
+function lp(q){q=(q||"").toLowerCase();var l=S.pac.filter(function(p){return(!!p.fin===(PF==="fin"))&&(p.n+" "+(p.ced||"")).toLowerCase().indexOf(q)>-1}).sort(function(a,b){return a.n<b.n?-1:1});
+ return l.length?l.map(function(p){var x=tp(p);return '<div class="card" onclick="openP(\''+p.id+'\')" style="cursor:pointer"><div class="ch"><div style="display:flex;gap:10px;align-items:center"><div class="av" style="width:40px;height:40px;font-size:15px">'+ini(p.n)+'</div><div><b>'+esc(p.n)+'</b><small>'+esc(p.proc||"")+'</small></div></div>'+(p.fin?'<span class="tag g">'+fd(p.fin)+'</span>':'<span class="tag">'+esc(p.hora||"")+'</span>')+'</div><small style="margin-top:6px">'+p.bl.map(function(b){return b.t+' '+okc(b)+'/'+b.n+(b.fin?' ✔':'')}).join(' · ')+'</small><small>Total '+$$(x.t)+(x.t-x.g>0?' · Pendiente <b class="n2">'+$$(x.t-x.g)+'</b>':' · Al día')+'</small></div>'}).join(""):'<p class="mut">'+(PF==="fin"?"Aún no hay tratamientos finalizados.":"No hay pacientes en tratamiento.")+'</p>'}
+/* ---------- DETALLE ---------- */
+function gf(k,v){gp(PID)[k]=v;save()}
+function cell(p,b,s,i){return '<div class="se '+s.e+'"><button onclick="sm(\''+p.id+'\',\''+b.id+'\','+i+')">'+(s.e==="ok"?"✔":s.e==="no"?"✗":(i+1))+'</button><div class="dl">'+(s.f?fd(s.f):"fecha")+'<input type="date" value="'+(s.f||"")+'" onchange="sd(\''+p.id+'\',\''+b.id+'\','+i+',this.value)"></div></div>'}
+function blkH(p,b){var ok=okc(b),no=b.sess.filter(function(s){return s.e==="no"}).length,rep=p.bl.filter(function(x){return x.t===b.t}).indexOf(b)>0,k="\'"+p.id+"\',\'"+b.id+"\'";
+ return '<div class="card"><div class="ch"><b>Masajes de '+b.t.toLowerCase()+(rep?' · adicionales':'')+'</b><span class="tag '+(b.fin?"g":"")+'">'+(b.fin?"Finalizado":"En curso")+'</span></div><small>✔ '+ok+' vino · ✗ '+no+' faltó · '+(b.n-ok-no)+' pendientes de '+b.n+'</small><div class="ses">'+b.sess.map(function(s,i){return cell(p,b,s,i)}).join("")+'</div><div class="two"><label>Valor a cobrar<input type="number" inputmode="numeric" value="'+b.precio+'" onchange="bv('+k+',this.value)"></label><label class="ck"><input type="checkbox" '+(b.pag?"checked":"")+' onchange="bp('+k+',this.checked)"> Pagado</label></div><div class="two">'+(b.fin?'<button class="btn o s" onclick="rb('+k+')">Reabrir</button>':'<button class="btn s" onclick="fb('+k+')">Finalizar '+b.t.toLowerCase()+'</button>')+'<button class="btn r s" onclick="db2('+k+')">Quitar</button></div></div>'}
+function th(p){return(p.ph||[]).length?'<div class="ph">'+p.ph.map(function(f){return '<div><img data-p="'+f.path+'" alt="Foto de evidencia" onclick="oph(\''+f.path+'\')"><button onclick="dph(\''+p.id+'\',\''+f.id+'\')" aria-label="Quitar foto">✕</button><small class="mut" style="display:block;text-align:center">'+fd(f.f)+'</small></div>'}).join("")+'</div>':'<p class="mut">Aún no hay fotos.</p>'}
+function vDet(){var p=gp(PID);if(!p){T="pac";return vPac()}var x=tp(p);
+ var h='<button class="btn o s" onclick="T=\'pac\';render()">← Pacientes</button><div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="av">'+ini(p.n)+'</div><div style="flex:1"><b style="font-size:17px">'+esc(p.n)+'</b><small>'+esc(p.proc||"")+'</small></div>'+(p.fin?'<span class="tag g">Finalizada '+fd(p.fin)+'</span>':'<span class="tag">En tratamiento</span>')+'</div>'+
+ '<label>Nombre completo<input value="'+esc(p.n)+'" oninput="gf(\'n\',this.value)"></label><div class="two"><label>Cédula<input value="'+esc(p.ced||"")+'" inputmode="numeric" oninput="gf(\'ced\',this.value)"></label><label>Teléfono<input type="tel" value="'+esc(p.tel||"")+'" oninput="gf(\'tel\',this.value)"></label></div><label>Procedimiento que se realizó<input value="'+esc(p.proc||"")+'" oninput="gf(\'proc\',this.value)"></label><label>Hora de sus masajes<input type="time" value="'+esc(p.hora||"")+'" oninput="gf(\'hora\',this.value)"></label></div>';
+ p.bl.forEach(function(b){h+=blkH(p,b)});
+ h+='<button class="btn o" onclick="oa(\''+p.id+'\')">+ Añadir masajes (drenaje o moldeo)</button><div class="tot"><div><span>Total del tratamiento</span><b>'+$$(x.t)+'</b></div><div><span>Pagado</span><b>'+$$(x.g)+'</b></div><div><span>Pendiente</span><b class="'+(x.t-x.g>0?"n2":"g2")+'">'+$$(x.t-x.g)+'</b></div></div>';
+ h+='<h3>Fotos de evidencia</h3>'+th(p)+'<label class="btn o">Adjuntar foto<input type="file" accept="image/*" hidden onchange="aph(this,\''+p.id+'\')"></label>';
+ if(p.fin)h+='<div class="warn">Tratamiento finalizado el '+fd(p.fin)+(p.nota?'<br>'+esc(p.nota):'')+'</div><button class="btn o" onclick="gp(PID).fin=false;save();render()">Reabrir tratamiento</button>';
+ else h+='<button class="btn g" onclick="of(\''+p.id+'\')">Finalizar tratamiento y subir foto</button>';
+ return h+'<button class="btn r" onclick="dpa()">Eliminar paciente</button>'}
+function sm(pid,bid,i){var s=gb(gp(pid),bid).sess[i];s.e=s.e===""?"ok":s.e==="ok"?"no":"";if(s.e&&!s.f)s.f=TODAY;if(!s.e&&!s.f)s.f="";save();render()}
+function sd(pid,bid,i,v){gb(gp(pid),bid).sess[i].f=v;save();render()}
+function bv(pid,bid,v){gb(gp(pid),bid).precio=+v||0;save();render()}
+function bp(pid,bid,v){gb(gp(pid),bid).pag=v;save();render()}
+function rb(pid,bid){gb(gp(pid),bid).fin=false;save();render()}
+function db2(pid,bid){if(!confirm("¿Quitar este calendario de masajes?"))return;var p=gp(pid);p.bl=p.bl.filter(function(b){return b.id!==bid});save();render()}
+function dpa(){if(!confirm("¿Eliminar esta paciente y sus fotos?"))return;var p=gp(PID),ph=(p.ph||[]).map(function(f){return f.path});if(ph.length&&sb)sb.storage.from(BK).remove(ph);S.pac=S.pac.filter(function(x){return x.id!==PID});save();T="pac";render()}
+/* ---------- NUEVA PACIENTE / AÑADIR MASAJES ---------- */
+function qp(){openM('<div class="mh"><b>Nueva paciente</b><button onclick="closeM()">✕</button></div><label>Nombre completo<input id="q_n"></label><div class="two"><label>Cédula<input id="q_c" inputmode="numeric"></label><label>Teléfono<input id="q_t" type="tel"></label></div><label>Procedimiento que se realizó<input id="q_p" placeholder="Ej: Mini Lipo Láser"></label><div class="two"><label>Hora de sus masajes<input id="q_h" type="time" value="08:00"></label><label>Empieza el<input id="q_i" type="date" value="'+TODAY+'"></label></div><div class="two"><label>Empieza con<select id="q_k" onchange="$(\'q_v\').value=Math.round(per(this.value)*10)"><option>Drenaje</option><option>Moldeo</option></select></label><label>Valor a cobrar (10 masajes)<input id="q_v" type="number" inputmode="numeric" value="'+Math.round(per("Drenaje")*10)+'"></label></div><button class="btn" onclick="qsave()">Guardar paciente</button>')}
+function qsave(){var n=$("q_n").value.trim();if(!n)return toast("Escribe el nombre completo");
+ var p={id:uid(),n:n,ced:$("q_c").value.trim(),tel:$("q_t").value.trim(),proc:$("q_p").value.trim(),hora:$("q_h").value,fin:false,ph:[],bl:[]};
+ p.bl.push(mkB($("q_k").value,10,$("q_i").value||TODAY,+$("q_v").value||0));S.pac.push(p);save();$("md").hidden=true;PID=p.id;T="det";render();window.scrollTo(0,0);toast("Paciente guardada")}
+function oa(pid){var p=gp(pid);AD={pid:pid,t:"Drenaje",n:10,ini:startFor(p),pr:0,man:false};AD.pr=Math.round(per(AD.t)*AD.n);
+ openM('<div class="mh"><b>Añadir masajes</b><button onclick="closeM()">✕</button></div><div class="two"><label>Tipo<select onchange="AD.t=this.value;ap()"><option>Drenaje</option><option>Moldeo</option></select></label><label>Cantidad de masajes<input type="number" value="10" min="1" oninput="AD.n=+this.value||1;ap()"></label></div><div class="two"><label>Empieza el<input type="date" value="'+AD.ini+'" oninput="AD.ini=this.value"></label><label>Valor a cobrar<input id="a_v" type="number" inputmode="numeric" value="'+AD.pr+'" oninput="AD.man=true;AD.pr=+this.value||0"></label></div><p class="mut">El valor se calcula proporcional al precio de cada masaje. Puedes cambiarlo si hay promoción.</p><button class="btn" onclick="asave()">Crear calendario</button>')}
+function ap(){if(!AD.man){AD.pr=Math.round(per(AD.t)*AD.n);$("a_v").value=AD.pr}}
+function asave(){var p=gp(AD.pid);p.bl.push(mkB(AD.t,AD.n,AD.ini||TODAY,AD.pr));save();closeM();toast("Calendario de "+AD.n+" masajes de "+AD.t.toLowerCase()+" creado")}
+function addQ(pid,t){var p=gp(pid);p.bl.push(mkB(t,10,startFor(p),Math.round(per(t)*10)));save();$("md").hidden=true;render();toast("Calendario de moldeo creado")}
+function fb(pid,bid){var p=gp(pid),b=gb(p,bid);b.fin=true;save();var k="\'"+pid+"\'";
+ var h='<div class="mh"><b>Masajes finalizados ✔</b><button onclick="closeM()">✕</button></div><p>Finalizaron los masajes de '+b.t.toLowerCase()+'. <b>¿Qué sigue?</b></p>';
+ if(b.t==="Drenaje"&&!p.bl.some(function(x){return x.t==="Moldeo"}))h+='<button class="btn" onclick="addQ('+k+',\'Moldeo\')">Sí, empieza moldeo (10)</button>';
+ h+='<button class="btn o" onclick="$(\'md\').hidden=true;oa('+k+')">Añadir otros masajes</button><button class="btn g" onclick="of('+k+')">Terminar tratamiento y subir foto</button><button class="btn o" onclick="closeM()">Por ahora nada</button>';openM(h)}
+/* ---------- FOTOS DE EVIDENCIA ---------- */
+var BK="documentos-pacientes",SU={};
+function shrink(file){return new Promise(function(res){var img=new Image(),u=URL.createObjectURL(file);img.onload=function(){var r=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(function(b){res(b)},"image/jpeg",0.85)};img.onerror=function(){res(null)};img.src=u})}
+function upph(file,pid){return shrink(file).then(function(b){if(!b)throw new Error("No se pudo leer la foto");var id=uid(),path=UID+"/masajes/"+pid+"/"+id+".jpg";return sb.storage.from(BK).upload(path,b,{contentType:"image/jpeg"}).then(function(r){if(r.error)throw r.error;var p=gp(pid);p.ph=p.ph||[];p.ph.push({id:id,path:path,f:TODAY});save()})})}
+function aph(inp,pid){var f=inp.files[0];if(!f)return;toast("Subiendo foto…");upph(f,pid).then(function(){render();toast("Foto guardada")}).catch(function(e){toast("No se pudo subir: "+(e.message||e))})}
+function dph(pid,id){if(!confirm("¿Quitar esta foto?"))return;var p=gp(pid),f=p.ph.find(function(x){return x.id===id});var d=function(){p.ph=p.ph.filter(function(x){return x.id!==id});save();if($("md").hidden)render();else of(pid,1)};if(f)sb.storage.from(BK).remove([f.path]).then(d);else d()}
+function surl(path){if(SU[path]&&SU[path].t>Date.now())return Promise.resolve(SU[path].u);return sb.storage.from(BK).createSignedUrl(path,600).then(function(r){if(r.error||!r.data)return"";SU[path]={u:r.data.signedUrl,t:Date.now()+540000};return r.data.signedUrl})}
+function loadTh(){if(!sb||!document.querySelectorAll)return;var l=document.querySelectorAll("img[data-p]");for(var i=0;i<l.length;i++)(function(im){surl(im.getAttribute("data-p")).then(function(u){if(u)im.src=u})})(l[i])}
+function oph(path){var w=window.open("","_blank");surl(path).then(function(u){if(!u){if(w)w.close();return toast("No se pudo abrir")}if(w)w.location=u;else window.location=u})}
+function of(pid,keep){var p=gp(pid);if(!keep)$("md").hidden=false;
+ $("sh").innerHTML='<div class="mh"><b>Finalizar tratamiento</b><button onclick="closeM()">✕</button></div><p>Adjunta la foto de cómo quedó la paciente. Es la evidencia del resultado.</p>'+th(p)+'<label class="btn o">Adjuntar foto<input type="file" accept="image/*" hidden onchange="fup(this,\''+pid+'\')"></label><label>Nota final (opcional)<textarea id="f_n">'+esc(p.nota||"")+'</textarea></label><button class="btn g" onclick="fin2(\''+pid+'\')">Finalizar tratamiento</button>';loadTh()}
+function fup(inp,pid){var f=inp.files[0];if(!f)return;gp(pid).nota=$("f_n").value;toast("Subiendo foto…");upph(f,pid).then(function(){of(pid,1);toast("Foto guardada")}).catch(function(e){toast("No se pudo subir: "+(e.message||e))})}
+function fin2(pid){var p=gp(pid);p.nota=$("f_n").value.trim();if(!(p.ph||[]).length&&!confirm("¿Finalizar sin foto de evidencia?"))return;p.fin=TODAY;p.bl.forEach(function(b){b.fin=true});save();$("md").hidden=true;PF="fin";T="pac";render();toast("Tratamiento finalizado")}
+/* ---------- PRECIOS ---------- */
+function spr(k,v){S.pr[k]=+v||0;save();$("pp").textContent="Cada masaje de drenaje: "+$$(per("Drenaje"))+" · cada masaje de moldeo: "+$$(per("Moldeo"))}
+function vPre(){return '<div class="panel"><h3 style="margin-top:0">Precio de cada paquete de 10 masajes</h3><label>Drenaje (10 masajes)<input type="number" inputmode="numeric" value="'+S.pr.d+'" oninput="spr(\'d\',this.value)"></label><label>Moldeo (10 masajes)<input type="number" inputmode="numeric" value="'+S.pr.m+'" oninput="spr(\'m\',this.value)"></label><p class="mut" id="pp">Cada masaje de drenaje: '+$$(per("Drenaje"))+' · cada masaje de moldeo: '+$$(per("Moldeo"))+'</p></div><p class="mut">Los cambios solo afectan los calendarios nuevos. Cada calendario guarda su propio valor, así las promociones no cambian lo ya cobrado. En cada paciente también puedes editar el valor.</p><button class="btn o" onclick="ex()">Descargar copia de datos</button><button class="btn r" onclick="logout()">Cerrar sesión</button>'}
+function ex(){var b=new Blob([JSON.stringify(S)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="copia_masajes_"+TODAY+".json";a.click()}
+/* ---------- SUPABASE ---------- */
+var CFG={url:"https://syoblruwisqiuifmivkq.supabase.co",key:"sb_publishable_e_Vque0Q6gYXkLnLuOvW3w_sFfi2lW3"},sb=null,UID=null,LASTU=null,CONFLICT=false,pushing=false,again=false,saveT=null;
+function setSt(t){var e=$("st");if(e)e.textContent=t}
+function norm(){S.pr=S.pr||{d:300000,m:600000};S.pac=S.pac||[];S.pac.forEach(function(p){p.bl=p.bl||[];p.ph=p.ph||[]})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!sb||!UID)return;clearTimeout(saveT);setSt("Guardando…");saveT=setTimeout(push,700)}
+function showLogin(m){$("lg").hidden=false;$("lm").textContent=m||""}
+function login(){if(!sb)return;$("lm").textContent="Verificando…";sb.auth.signInWithPassword({email:$("le").value.trim(),password:$("lp").value}).then(function(r){if(r.error)return showLogin("Correo o contraseña incorrectos.");start(r.data.user)})}
+function logout(){if(!sb)return;sb.auth.signOut().then(function(){location.reload()})}
+function start(u){UID=u.id;$("lg").hidden=true;load()}
+function load(){setSt("Cargando…");sb.from("lb_masajes").select("data,updated_at").eq("user_id",UID).maybeSingle().then(function(r){
+ if(r.error){toast("No se pudo cargar: "+r.error.message);setSt("⚠ Sin conexión");norm();render();return}
+ if(r.data){S=r.data.data;LASTU=r.data.updated_at;norm();setSt("✔ Datos de la nube");render()}
+ else{norm();sb.from("lb_masajes").insert({user_id:UID,data:S}).select("updated_at").single().then(function(x){if(x.error){toast("No se pudo crear tu espacio: "+x.error.message);setSt("⚠ Sin guardar")}else{LASTU=x.data.updated_at;setSt("✔ Espacio creado")}render()})}})}
+function push(){if(CONFLICT||!sb||!UID)return;if(!LASTU){setSt("⚠ Sin conexión");return}if(pushing){again=true;return}pushing=true;setSt("Guardando…");
+ sb.from("lb_masajes").update({data:S,updated_at:new Date().toISOString()}).eq("user_id",UID).eq("updated_at",LASTU).select("updated_at").then(function(r){pushing=false;
+  if(r.error){setSt("⚠ No se guardó");toast("No se pudo guardar: "+r.error.message)}
+  else if(!r.data||!r.data.length){CONFLICT=true;setSt("⚠ Conflicto");$("cf").hidden=false}
+  else{LASTU=r.data[0].updated_at;setSt("✔ Guardado");if(again){again=false;push()}}})}
+function boot(){import("https://esm.sh/@supabase/supabase-js@2").then(function(m){sb=m.createClient(CFG.url,CFG.key);return sb.auth.getSession()}).then(function(r){var u=r.data&&r.data.session&&r.data.session.user;if(u)start(u);else showLogin("")}).catch(function(){showLogin("No se pudo conectar. Revisa tu internet y recarga.")})}
+if(!window.__NOBOOT)boot();
+</script>
+</body>
+</html>
