@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Luxury Bellas | Gestión integral</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7e8ed">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
+<style>
+:root{--pink:#f6e6eb;--rose:#b66f87;--deep:#754557;--gold:#c4a36b;--ink:#493943;--mut:#8e7d85;--line:#f0e5e9;--ok:#4f8a63;--no:#b3392f;--sh:0 12px 35px rgba(105,65,82,.08);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fcf8f9;color:var(--ink);font:14px/1.5 'DM Sans',-apple-system,sans-serif}
+.layout{min-height:100vh;display:grid;grid-template-columns:240px 1fr}
+.sidebar{background:linear-gradient(160deg,#fff,#faedf1);border-right:1px solid var(--line);padding:26px 16px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:12px;padding:0 8px 30px}.mark{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#f4dce4,#fff);border:1px solid #e9cbd5;color:var(--deep);display:grid;place-items:center;font:20px 'Playfair Display',serif}
+.brand small,.topbar small,.sec small{font-size:9px;letter-spacing:1.7px;color:var(--gold);font-weight:700}.brand h1{font:600 20px 'Playfair Display',serif;margin:2px 0 0}
+.nav-item{border:0;background:none;color:#806c75;text-align:left;padding:12px 13px;border-radius:12px;display:flex;gap:12px;align-items:center;font:600 13px 'DM Sans',sans-serif;cursor:pointer;width:100%;margin-bottom:4px}.nav-item i{font-style:normal;width:18px;text-align:center}
+.nav-item:hover,.nav-item.on{background:#f3e0e7;color:var(--deep)}
+.snote{margin-top:auto;background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;font-size:12px;color:var(--deep)}.snote p{color:var(--mut);margin:6px 0 0}
+.main{padding:26px clamp(14px,4vw,48px) 40px;max-width:1100px;width:100%;margin:auto}
+.topbar h2{font:600 26px 'Playfair Display',serif;margin:4px 0 16px}
+h3{font:600 18px 'Playfair Display',serif;margin:18px 0 10px;color:var(--deep)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat,.card,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh)}
+.stat{padding:16px}.stat span,.stat small{display:block;color:var(--mut);font-size:11px}.stat strong{display:block;font:600 24px 'Playfair Display',serif;color:var(--deep);margin:6px 0 2px}
+.card{padding:14px;margin:10px 0}.card small,.mut{color:var(--mut)}.card small{display:block}.cl{cursor:pointer}.cl:hover{border-color:#e3c3cf}
+.panel{padding:18px;margin-bottom:16px}
+label{display:grid;gap:5px;font-size:12px;font-weight:600;color:#725c66;margin:8px 0}
+input,select,textarea{width:100%;border:1px solid #eadde2;border-radius:10px;padding:10px 12px;background:#fffdfd;color:var(--ink);font:14px 'DM Sans',sans-serif;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#c58ba0;box-shadow:0 0 0 3px #f8edf1}textarea{resize:vertical;min-height:64px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:12px 16px;background:linear-gradient(110deg,#b8758e,#925b72);color:#fff;font:600 13px 'DM Sans',sans-serif;cursor:pointer;margin:8px 0;text-align:center}
+.btn.o{background:#f7edf1;color:var(--deep);border:1px solid #f0dfe5}.btn.r{background:#fff;color:var(--no);border:1px solid #efc9c5}.btn.s{padding:8px 11px;font-size:12px;width:auto;display:inline-block}
+.bar{display:flex;align-items:center;justify-content:space-between;margin:6px 0}.bar b{font:600 19px 'Playfair Display',serif}.bar button{border:1px solid var(--line);background:#fff;color:var(--deep);border-radius:10px;width:42px;height:38px;font-size:20px;cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal i{text-align:center;font-style:normal;color:var(--mut);font-size:12px}
+.d{position:relative;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;height:48px;font:500 14px 'DM Sans',sans-serif;cursor:pointer;padding:0}
+.d em{position:absolute;right:3px;top:2px;background:var(--rose);color:#fff;font-style:normal;font-size:10px;border-radius:9px;padding:0 5px}
+.d.hoy{border-color:var(--gold)}.d.sel{background:var(--rose);color:#fff;border-color:var(--rose)}.d.blq{background:#f4eff1;text-decoration:line-through;color:#b7a9af}
+.warn{background:var(--pink);border-radius:10px;padding:10px 12px}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:3px 10px;background:#f6edda;color:#8a6d2f}.tag.g{background:#e8f3ec;color:var(--ok)}.tag.n{background:#fbe7e5;color:var(--no)}
+.hd{display:flex;gap:14px;align-items:center;background:linear-gradient(110deg,#f5e3e9,#fff 70%);border:1px solid #f0dfe5;border-radius:20px;padding:18px;margin:10px 0}.hd h2{font:600 24px 'Playfair Display',serif;margin:0}.hd p{margin:2px 0 0;color:var(--mut)}.hd .bd{margin-left:auto}
+.av{width:56px;height:56px;border-radius:50%;background:#ead1da;color:var(--deep);display:grid;place-items:center;font:600 20px 'Playfair Display',serif;flex:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0;padding-bottom:4px}.tabs button{border:1px solid var(--line);background:#fff;color:#806c75;border-radius:20px;padding:8px 14px;font:600 13px 'DM Sans',sans-serif;white-space:nowrap;cursor:pointer}.tabs button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+.tl{position:relative;padding-left:20px;border-left:2px solid #ecd5de;margin-left:6px}.tl .dot{position:absolute;left:-7px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}td:last-child,th:last-child{text-align:right}th{color:var(--mut);font-size:11px;font-weight:700}
+.li{display:flex;gap:6px;align-items:center;margin:5px 0}.li .t{flex:2;font-size:13px}.li input{margin:0}.li .q{max-width:56px}.li button{border:0;background:none;font-size:16px;cursor:pointer}
+.md{position:fixed;inset:0;background:rgba(60,35,45,.45);z-index:20;overflow:auto}.md[hidden]{display:none}
+.sheet{background:#fffdfd;max-width:640px;margin:16px auto;border-radius:18px;padding:16px 16px 26px}
+.mh{display:flex;justify-content:space-between;align-items:center}.mh b{font:600 20px 'Playfair Display',serif}.mh button{border:0;background:var(--pink);color:var(--deep);width:36px;height:36px;border-radius:50%;cursor:pointer}
+.big{font:600 34px 'Playfair Display',serif;color:var(--deep)}.g{color:var(--ok)}.n{color:var(--no)}
+.tot{background:var(--pink);border-radius:12px;padding:10px 12px;margin-top:10px}.tot div{display:flex;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#3a2a31;color:#fff;padding:10px 16px;border-radius:20px;opacity:0;transition:.2s;z-index:30;pointer-events:none}.toast.on{opacity:1}
+@media(max-width:899px){.layout{display:block}.sidebar{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;flex-direction:row;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:10;border-top:1px solid var(--line);border-right:0}.brand,.snote{display:none}.sidebar nav{display:flex;width:100%}.nav-item{flex-direction:column;gap:0;padding:6px 2px;font-size:10px;text-align:center;margin:0;justify-content:center}.nav-item i{font-size:18px}.main{padding-bottom:100px}.stats{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.hd{flex-wrap:wrap}.hd .bd{margin-left:0}}
+.ses{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}.se{border:1px solid var(--line);border-radius:12px;padding:6px;text-align:center;background:#fff}.se button{width:100%;height:40px;border:0;border-radius:9px;background:#f7edf1;color:var(--deep);font:700 16px 'DM Sans',sans-serif;cursor:pointer}.se.ok button{background:var(--ok);color:#fff}.se.no button{background:var(--no);color:#fff}.se input{margin:6px 0 0;padding:4px;font-size:11px;border-radius:8px}
+@media(max-width:899px){.ses{grid-template-columns:repeat(2,1fr)}}
+.lg{position:fixed;inset:0;background:linear-gradient(160deg,#fff,#f7e8ed);z-index:50;display:grid;place-items:center;padding:16px}.lg[hidden]{display:none}.lgc{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:28px 24px;width:100%;max-width:380px;text-align:center}.lgc label{text-align:left}.cf{position:fixed;top:0;left:0;right:0;background:#b3392f;color:#fff;padding:12px;text-align:center;z-index:60}.cf[hidden]{display:none}.cf button{margin-left:8px;border:0;border-radius:8px;padding:5px 10px}
+@media print{.sidebar,.topbar,.noprint,.toast{display:none!important}.layout{display:block}body{background:#fff}.card{box-shadow:none;break-inside:avoid}.main{padding:0}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar"><div class="brand"><div class="mark">LB</div><div><small>BEAUTY & AESTHETIC</small><h1>Luxury Bellas</h1></div></div><nav id="nav"></nav><div class="snote"><b>✧ Un espacio para tu belleza</b><p>Organiza tu estética con una experiencia delicada y profesional.</p></div></aside>
+<main class="main"><div class="topbar"><small>ESPACIO ADMINISTRATIVO</small><small id="st" style="float:right;color:var(--mut);letter-spacing:0;font-weight:500;font-size:11px"></small><h2 id="pt"></h2></div><div id="v"></div></main>
+</div>
+<div class="md" id="md" hidden><div class="sheet" id="sh"></div></div>
+<div class="toast" id="tt"></div>
+<div class="lg" id="lg"><div class="lgc"><div class="mark" style="margin:0 auto 12px">LB</div><small style="color:var(--gold);letter-spacing:2px;font-weight:700;font-size:10px">ESPACIO ADMINISTRATIVO</small><h2 style="font:600 26px 'Playfair Display',serif;margin:6px 0 14px">Luxury Bellas</h2><label>Correo<input id="le" type="email" autocomplete="username"></label><label>Contraseña<input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"></label><button class="btn" onclick="login()">Entrar</button><p class="n" id="lm" style="min-height:20px;margin:6px 0 0">Cargando…</p></div></div>
+<div class="cf" id="cf" hidden>⚠ Se detectaron cambios hechos desde otro dispositivo. Tus últimos cambios en este no se guardaron. <button onclick="location.reload()">Recargar</button></div>
+<script>
+var KEY="lb_panel_v2";
+var DEF={prices:[
+{id:"p1",n:"Mini Lipo Láser",c:"proc",p:2000000,s:300000},{id:"p2",n:"MiniDermo",c:"proc",p:4000000,s:500000},{id:"p3",n:"Mini Endolyse Reductor",c:"proc",p:1000000,s:200000},{id:"p4",n:"Glúteos Hidrogel",c:"proc",p:1500000,s:500000},{id:"p5",n:"Alectomía",c:"proc",p:0,s:0},{id:"p6",n:"Lipopapada",c:"proc",p:0,s:0},
+{id:"a1",n:"Marcación abdominal",c:"add",p:300000,s:0},{id:"a2",n:"Transferencia de grasa a glúteos",c:"add",p:300000,s:0},{id:"a3",n:"Brazos o entrepierna",c:"add",p:100000,s:0},{id:"a4",n:"Zona adicional Endolyse",c:"add",p:100000,s:0},
+{id:"m1",n:"Masajes de drenaje (10 sesiones)",c:"mas",p:300000,s:0},{id:"m2",n:"Masajes de moldeo (10 sesiones)",c:"mas",p:600000,s:0},
+{id:"r1",n:"Medias de compresión",c:"prod",p:0,s:0},{id:"r2",n:"Medias de calentamiento",c:"prod",p:0,s:0},{id:"r3",n:"Micropor",c:"prod",p:0,s:0}],fijos:[{id:"f1",n:"Arriendo del local",v:0,per:"q"},{id:"f2",n:"Yamile",v:0,per:"q"},{id:"f3",n:"Gabriela",v:0,per:"q"},{id:"f4",n:"Marcela",v:0,per:"q"},{id:"f5",n:"Lady",v:0,per:"q"},{id:"f6",n:"Medicamentos (presupuesto)",v:0,per:"q"}],pac:[],citas:[],bloq:{},gastos:[]};
+var CN={proc:"Procedimientos",add:"Adicionales",mas:"Masajes",prod:"Productos (medias, micropor)"};
+var CATS=["Personal (pago por paciente)","Medicamentos","Arriendo","Insumos","Otros"];
+var ESTS=["Agendada","Confirmada","Realizada","Reprogramada","Cancelada"];
+var MES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"],MS=MES.map(function(m){return m.slice(0,3).toLowerCase()});
+var S=null;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.prices)S=JSON.parse(JSON.stringify(DEF));
+if(!S.fijos)S.fijos=JSON.parse(JSON.stringify(DEF.fijos));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!sb||!UID)return;clearTimeout(saveT);setSt("Guardando…");saveT=setTimeout(push,700)}
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pad(n){return n<10?"0"+n:""+n}function iso(y,m,d){return y+"-"+pad(m+1)+"-"+pad(d)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+var now=new Date(),TODAY=iso(now.getFullYear(),now.getMonth(),now.getDate());
+function fd(s){if(!s)return"";var a=s.split("-");return +a[2]+" "+MS[+a[1]-1]+" "+a[0]}
+function $$(n){return "$"+Math.round(n||0).toLocaleString("es-CO")}
+function toast(t){var e=$("tt");e.textContent=t;e.className="toast on";setTimeout(function(){e.className="toast"},2200)}
+function tot(c){var t=0;(c.cargos||[]).forEach(function(x){t+=x.p*x.q});(c.mas||[]).forEach(function(x){t+=x.cob||0});return t}
+function pag(c){return(c.abonos||[]).reduce(function(a,x){return a+(x.m||0)},0)}
+function gpa(){return S.pac.find(function(x){return x.id===PID})}
+function pn(id){var p=S.pac.find(function(x){return x.id===id});return p?p.n:"(sin nombre)"}
+function ini(n){return(n||"?").split(" ").filter(Boolean).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase()}
+function edad(n){if(!n)return"";var a=n.split("-"),e=now.getFullYear()-a[0];if(now<new Date(now.getFullYear(),a[1]-1,a[2]))e--;return e}
+var T="dash",X="gen",XALL=false,C={y:now.getFullYear(),m:now.getMonth()},SEL=TODAY,G={y:C.y,m:C.m},Q={y:C.y,m:C.m,h:now.getDate()<=15?1:2},W=null,PID=null;
+var TITLES={dash:"Panel principal",agenda:"Citas y agenda",pac:"Pacientes",exp:"Historia clínica",cue:"Cuentas por quincena",gas:"Gastos",pre:"Procedimientos y precios"};
+function go(t){T=t;render();window.scrollTo(0,0)}
+function render(){
+ var on=T==="exp"?"pac":T;
+ $("nav").innerHTML=[["dash","⌂","Panel"],["agenda","▦","Agenda"],["pac","♡","Pacientes"],["cue","$","Cuentas"],["gas","▤","Gastos"],["pre","✧","Precios"]].map(function(t){return '<button class="nav-item'+(on===t[0]?" on":"")+'" onclick="go(\''+t[0]+'\')"><i>'+t[1]+'</i><span>'+t[2]+'</span></button>'}).join("");
+ $("pt").textContent=TITLES[T];$("v").innerHTML={dash:vDash,agenda:vAg,pac:vPac,exp:vExp,cue:vCue,gas:vGas,pre:vPre}[T]()}
+function openM(h){$("sh").innerHTML=h;$("md").hidden=false}function closeM(){$("md").hidden=true;render()}
+function ecls(e){return e==="Realizada"?"g":e==="Cancelada"?"n":""}
+/* ---------- PANEL ---------- */
+function vDash(){
+ var mk=now.getFullYear()+"-"+pad(now.getMonth()+1),ab=0,sal=0,cm=0;
+ S.citas.forEach(function(c){(c.abonos||[]).forEach(function(a){if((a.f||"").slice(0,7)===mk)ab+=a.m||0});if(c.estado!=="Cancelada"){sal+=tot(c)-pag(c);if(c.fecha.slice(0,7)===mk)cm++}});
+ var h='<div class="stats"><div class="stat"><span>Pacientes registradas</span><strong>'+S.pac.length+'</strong><small>Historias clínicas</small></div><div class="stat"><span>Citas este mes</span><strong>'+cm+'</strong><small>'+MES[now.getMonth()]+'</small></div><div class="stat"><span>Abonos del mes</span><strong>'+$$(ab)+'</strong><small>Dinero recibido</small></div><div class="stat"><span>Saldo por cobrar</span><strong>'+$$(sal)+'</strong><small>Todas las pacientes</small></div></div>';
+ var pr=S.citas.filter(function(c){return c.fecha>=TODAY&&c.estado!=="Cancelada"}).sort(function(a,b){return(a.fecha+a.hora)<(b.fecha+b.hora)?-1:1}).slice(0,6);
+ h+='<div class="panel"><h3 style="margin-top:0">Próximas citas</h3>'+(pr.length?pr.map(function(c){return '<div class="card cl" onclick="openCita(\''+c.id+'\')"><b>'+fd(c.fecha)+' · '+c.hora+'</b> · '+esc(pn(c.pacId))+'<small>'+esc(c.cargos.map(function(x){return x.n}).join(", "))+' · Saldo '+$$(tot(c)-pag(c))+'</small></div>'}).join(""):'<p class="mut">No hay citas próximas.</p>')+'<div class="two"><button class="btn" onclick="openCita(null,TODAY)">+ Agendar paciente</button><button class="btn o" onclick="qp()">+ Nueva paciente</button></div></div>';
+ var ml=[];S.pac.forEach(function(p){var a=mact(p.id);if(a.length)ml.push([p,a])});
+ h+='<div class="panel"><h3 style="margin-top:0">Masajes en curso</h3>'+(ml.length?ml.map(function(z){return '<div class="card cl" onclick="openPac(\''+z[0].id+'\',\'mas\')"><b>'+esc(z[0].n)+'</b><small>'+z[1].map(function(x){return mtxt(x.m)}).join(" · ")+' · toca para abrir el calendario</small></div>'}).join(""):'<p class="mut">Ninguna paciente con masajes en curso. Se inician en la historia clínica → pestaña Masajes.</p>')+'</div>';
+ h+='<div class="warn">☁ Tus datos se guardan en tu cuenta privada de Supabase y se ven igual desde cualquier dispositivo.</div>';return h}
+function mact(pid){var o=[];S.citas.forEach(function(c){if(c.pacId===pid&&c.estado!=="Cancelada")c.mas.forEach(function(m){if(!m.fin)o.push({c:c,m:m})})});return o}
+function mtxt(m){return m.t+(m.extra?" (adicional)":"")+" "+m.sess.filter(function(s){return s.e==="ok"}).length+"/10"}
+function mchip(pid){var a=mact(pid);return a.length?'<small style="color:var(--rose)">📅 '+a.map(function(x){return mtxt(x.m)}).join(" · ")+'</small>':""}
+/* ---------- AGENDA ---------- */
+function citasDe(d){return S.citas.filter(function(c){return c.fecha===d}).sort(function(a,b){return a.hora<b.hora?-1:1})}
+function mv(d){C.m+=d;if(C.m<0){C.m=11;C.y--}if(C.m>11){C.m=0;C.y++}render()}
+function vAg(){
+ var y=C.y,m=C.m,dow=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();
+ var h='<div class="panel"><div class="bar"><button onclick="mv(-1)">‹</button><b>'+MES[m]+' '+y+'</b><button onclick="mv(1)">›</button></div><div class="cal">'+"LMMJVSD".split("").map(function(d){return '<i>'+d+'</i>'}).join("");
+ for(var i=0;i<dow;i++)h+='<span></span>';
+ for(var d=1;d<=n;d++){var k=iso(y,m,d),cs=S.citas.filter(function(c){return c.fecha===k&&c.estado!=="Cancelada"}).length;h+='<button class="d'+(k===SEL?" sel":"")+(k===TODAY?" hoy":"")+(S.bloq[k]?" blq":"")+'" onclick="SEL=\''+k+'\';render()">'+d+(cs?'<em>'+cs+'</em>':'')+'</button>'}
+ var mk=y+"-"+pad(m+1),cm=S.citas.filter(function(c){return c.fecha.slice(0,7)===mk&&c.estado!=="Cancelada"}),ab=0,ps={};
+ S.citas.forEach(function(c){(c.abonos||[]).forEach(function(a){if((a.f||"").slice(0,7)===mk)ab+=a.m||0})});cm.forEach(function(c){ps[c.pacId]=1});
+ h+='</div><p class="mut" style="font-size:12px">Número = pacientes del día · Tachado = día no disponible</p><div class="warn"><b>'+cm.length+'</b> citas · <b>'+Object.keys(ps).length+'</b> pacientes · Abonos recibidos en el mes: <b>'+$$(ab)+'</b></div></div>';
+ var cs=citasDe(SEL),b=S.bloq[SEL];h+='<div class="panel"><h3 style="margin-top:0">'+fd(SEL)+'</h3>';
+ if(b)h+='<div class="warn">🚫 Día no disponible'+(b!==true?': '+esc(b):'')+'</div>';else if(!cs.length)h+='<p class="mut">Día libre: sin citas.</p>';
+ cs.forEach(function(c){h+='<div class="card cl" onclick="openCita(\''+c.id+'\')"><div class="ch"><b>'+c.hora+' · '+esc(pn(c.pacId))+'</b><span class="tag '+ecls(c.estado)+'">'+c.estado+'</span></div><small>'+esc(c.cargos.map(function(x){return x.n}).join(", ")||"Sin procedimiento")+'</small><small>Total '+$$(tot(c))+' · Abonó '+$$(pag(c))+' · Saldo <b>'+$$(tot(c)-pag(c))+'</b></small></div>'});
+ h+='<button class="btn" onclick="openCita(null,SEL)">+ Agendar paciente</button>'+(b?'<button class="btn o" onclick="delete S.bloq[SEL];save();render()">Habilitar este día</button>':'<button class="btn o" onclick="blk()">Marcar día no disponible</button>')+'</div>';return h}
+function blk(){var r=prompt("Motivo (opcional)");if(r===null)return;S.bloq[SEL]=r||true;save();render()}
+/* ---------- CITA / PROCEDIMIENTO ---------- */
+function openCita(id,f,pid){var c=id?JSON.parse(JSON.stringify(S.citas.find(function(x){return x.id===id}))):{id:null,pacId:pid||"",fecha:f||TODAY,hora:"09:00",estado:"Agendada",zona:"",cons:false,cargos:[],abonos:[],mas:[],notas:""};c.np={n:"",ced:"",tel:""};W=c;rc()}
+function rc(){
+ var c=W,h='<div class="mh"><b>'+(c.id?"Editar procedimiento":"Agendar / registrar procedimiento")+'</b><button onclick="closeM()">✕</button></div>';
+ h+='<label>Paciente<select onchange="W.pacId=this.value;rc()"><option value="">Elegir…</option><option value="new"'+(c.pacId==="new"?" selected":"")+'>+ Nueva paciente</option>'+S.pac.map(function(p){return '<option value="'+p.id+'"'+(c.pacId===p.id?" selected":"")+'>'+esc(p.n)+'</option>'}).join("")+'</select></label>';
+ if(c.pacId==="new")h+='<input placeholder="Nombre completo" value="'+esc(c.np.n)+'" oninput="W.np.n=this.value"><input placeholder="Cédula" value="'+esc(c.np.ced)+'" oninput="W.np.ced=this.value"><input placeholder="Celular" value="'+esc(c.np.tel)+'" oninput="W.np.tel=this.value">';
+ h+='<div class="two"><label>Fecha<input type="date" value="'+c.fecha+'" oninput="W.fecha=this.value"></label><label>Hora<input type="time" value="'+c.hora+'" oninput="W.hora=this.value"></label></div>';
+ h+='<div class="two"><label>Estado<select onchange="W.estado=this.value">'+ESTS.map(function(e){return '<option'+(c.estado===e?" selected":"")+'>'+e+'</option>'}).join("")+'</select></label><label>Zona(s) a tratar<input value="'+esc(c.zona)+'" oninput="W.zona=this.value"></label></div>';
+ h+='<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" style="width:auto" '+(c.cons?"checked":"")+' onchange="W.cons=this.checked"> Consentimiento informado firmado</label>';
+ h+='<h3>Procedimiento y cobros</h3>';
+ c.cargos.forEach(function(x,i){h+='<div class="li"><div class="t">'+esc(x.n)+'</div><input type="number" inputmode="numeric" value="'+x.p+'" oninput="W.cargos['+i+'].p=+this.value||0;ct()"><span>×</span><input class="q" type="number" value="'+x.q+'" oninput="W.cargos['+i+'].q=+this.value||1;ct()"><button onclick="W.cargos.splice('+i+',1);rc()">🗑</button></div>'});
+ var o="";Object.keys(CN).forEach(function(k){var l=S.prices.filter(function(p){return p.c===k});if(l.length)o+='<optgroup label="'+CN[k]+'">'+l.map(function(p){return '<option value="'+p.id+'">'+esc(p.n)+' · '+$$(p.p)+'</option>'}).join("")+'</optgroup>'});
+ h+='<select onchange="addC(this.value)"><option value="">+ Añadir procedimiento, adicional, medias…</option>'+o+'<option value="x">Otro (escribir)</option></select>';
+ var sg=0;c.cargos.forEach(function(x){sg+=(x.s||0)*x.q});if(sg)h+='<p class="mut">Separación sugerida: '+$$(sg)+'</p>';
+ h+='<h3>Abonos</h3>';
+ c.abonos.forEach(function(a,i){h+='<div class="li"><input type="date" value="'+a.f+'" oninput="W.abonos['+i+'].f=this.value"><input type="number" inputmode="numeric" placeholder="Valor" value="'+(a.m||"")+'" oninput="W.abonos['+i+'].m=+this.value||0;ct()"><input placeholder="Nota" value="'+esc(a.nota)+'" oninput="W.abonos['+i+'].nota=this.value"><button onclick="W.abonos.splice('+i+',1);rc()">🗑</button></div>'});
+ h+='<button class="btn o s" onclick="W.abonos.push({f:TODAY,m:'+(c.abonos.length?0:sg)+',nota:\''+(c.abonos.length?"Abono":"Separación del cupo")+'\'});rc()">+ Añadir abono</button>';
+ h+='<h3>Masajes</h3><p class="mut" style="margin:0">El calendario día por día está en la pestaña Masajes de la historia clínica.</p>';
+ c.mas.forEach(function(x,i){h+='<div class="card"><div class="ch"><b>'+x.t+' · 10 sesiones'+(x.extra?' · adicional':' · incluidos')+'</b><button onclick="W.mas.splice('+i+',1);rc()" style="border:0;background:none;cursor:pointer">🗑</button></div><label>Valor cobrado<input type="number" inputmode="numeric" value="'+(x.cob||"")+'" oninput="W.mas['+i+'].cob=+this.value||0;ct()"></label><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" style="width:auto" '+(x.extra?"checked":"")+' onchange="xm('+i+',this.checked)"> Son masajes adicionales</label></div>'});
+ h+='<div class="two"><button class="btn o s" onclick="addM(\'Drenaje\')">+ Drenaje (10)</button><button class="btn o s" onclick="addM(\'Moldeo\')">+ Moldeo (10)</button></div>';
+ h+='<label>Notas<textarea oninput="W.notas=this.value">'+esc(c.notas)+'</textarea></label><div class="tot" id="tb"></div>';
+ h+='<button class="btn" onclick="sc()">Guardar</button>'+(c.id?'<button class="btn r" onclick="dc()">Eliminar</button>':'');
+ openM(h);ct()}
+function ct(){var t=tot(W),p=pag(W);$("tb").innerHTML='<div><span>Total</span><b>'+$$(t)+'</b></div><div><span>Abonado</span><b>'+$$(p)+'</b></div><div><span>Saldo por pagar</span><b class="'+(t-p>0?"n":"g")+'">'+$$(t-p)+'</b></div>'}
+function addC(id){if(!id)return;if(id==="x"){var n=prompt("Nombre del cobro");if(!n)return rc();var p=+prompt("Valor");W.cargos.push({n:n,p:p||0,q:1,s:0,c:"add"})}else{var x=S.prices.find(function(p){return p.id===id});W.cargos.push({n:x.n,p:x.p,q:1,s:x.s||0,c:x.c})}rc()}
+function addM(t){W.mas.push(mkB(t,false,0));rc()}
+function xm(i,v){var m=W.mas[i];m.extra=v;if(v&&!m.cob){var it=S.prices.find(function(p){return p.c==="mas"&&p.n.toLowerCase().indexOf(m.t.toLowerCase())>-1});if(it)m.cob=it.p}if(!v)m.cob=0;rc()}
+function sc(){var c=W;if(!c.pacId)return toast("Elige la paciente");
+ if(c.pacId==="new"){if(!c.np.n.trim())return toast("Escribe el nombre");var p={id:uid(),n:c.np.n.trim(),ced:c.np.ced,tel:c.np.tel,docs:[],seg:[]};S.pac.push(p);c.pacId=p.id}
+ delete c.np;if(!c.id){c.id=uid();S.citas.push(c)}else{var i=S.citas.findIndex(function(x){return x.id===c.id});S.citas[i]=c}
+ save();SEL=c.fecha;var d=c.fecha.split("-");C.y=+d[0];C.m=+d[1]-1;$("md").hidden=true;render();toast("Guardado")}
+function dc(){if(!confirm("¿Eliminar este registro?"))return;S.citas=S.citas.filter(function(x){return x.id!==W.id});save();closeM()}
+/* ---------- ARCHIVOS (almacenamiento privado de Supabase) ---------- */
+var BK="documentos-pacientes",OKM=["application/pdf","image/jpeg","image/png","image/webp"];
+function upl(file,pid){return new Promise(function(res,rej){if(OKM.indexOf(file.type)<0)return rej(new Error("Solo PDF, JPG, PNG o WEBP"));if(file.size>8388608)return rej(new Error("El archivo supera 8 MB"));var id=uid(),nm=file.name.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9._-]+/g,"_"),path=UID+"/"+pid+"/"+id+"-"+nm;sb.storage.from(BK).upload(path,file,{contentType:file.type}).then(function(r){if(r.error)rej(r.error);else res({id:id,path:path})})})}
+/* ---------- PACIENTES ---------- */
+function pt(p){var t=0,a=0;S.citas.forEach(function(c){if(c.pacId===p.id&&c.estado!=="Cancelada"){t+=tot(c);a+=pag(c)}});return{t:t,a:a}}
+function lp(q){q=(q||"").toLowerCase();var l=S.pac.filter(function(p){return(p.n+" "+(p.ced||"")).toLowerCase().indexOf(q)>-1}).sort(function(a,b){return a.n<b.n?-1:1});
+ return l.length?l.map(function(p){var x=pt(p);return '<div class="card cl" onclick="openPac(\''+p.id+'\')" style="display:flex;gap:12px;align-items:center"><div class="av" style="width:44px;height:44px;font-size:16px">'+ini(p.n)+'</div><div style="flex:1"><b>'+esc(p.n)+'</b><small>CC '+esc(p.ced||"—")+' · '+esc(p.tel||"")+'</small>'+mchip(p.id)+'</div>'+(x.t-x.a>0?'<span class="tag n">'+$$(x.t-x.a)+'</span>':'<span class="tag g">Al día</span>')+'</div>'}).join(""):'<p class="mut">Aún no hay historias clínicas. Crea la primera.</p>'}
+function vPac(){return '<input placeholder="🔍 Buscar por nombre o cédula" oninput="$(\'pl\').innerHTML=lp(this.value)"><div id="pl">'+lp("")+'</div><button class="btn" onclick="qp()">+ Nueva paciente</button>'}
+function np(){var p={id:uid(),n:"Nueva paciente",docs:[],seg:[]};S.pac.push(p);save();openPac(p.id)}
+function openPac(id,x){PID=id;X=x||"gen";XALL=false;go("exp")}
+function gp(k,v){gpa()[k]=v;save()}
+function fl(k,l,t){var p=gpa();return '<label>'+l+'<input type="'+(t||"text")+'" value="'+esc(p[k])+'" oninput="gp(\''+k+'\',this.value)"></label>'}
+function ta(k,l){return '<label>'+l+'<textarea oninput="gp(\''+k+'\',this.value)">'+esc(gpa()[k])+'</textarea></label>'}
+function sl(k,l,o){var p=gpa();return '<label>'+l+'<select onchange="gp(\''+k+'\',this.value)"><option value="">—</option>'+o.map(function(x){return '<option'+(p[k]===x?" selected":"")+'>'+x+'</option>'}).join("")+'</select></label>'}
+function secs(p){var ed=edad(p.nac),im=(p.peso&&p.est)?(p.peso/Math.pow(p.est/100,2)).toFixed(1):"";
+ var gen='<div class="panel"><div class="two">'+fl("n","Nombre completo")+fl("ced","Cédula")+fl("nac","Fecha de nacimiento","date")+'<label>Edad<input value="'+(ed!==""?ed+' años':"")+'" disabled></label>'+fl("tel","Celular","tel")+fl("mail","Correo","email")+fl("ciu","Ciudad")+fl("dir","Dirección")+fl("ocup","Ocupación")+fl("emer","Contacto de emergencia (nombre y teléfono)")+fl("peso","Peso (kg)","number")+fl("est","Estatura (cm)","number")+'</div>'+(im?'<p class="mut">IMC: <b>'+im+'</b></p>':'')+'</div>';
+ var ant='<div class="panel">'+ta("alerg","Alergias a medicamentos o anestesia")+ta("enf","Enfermedades (hipertensión, diabetes, coagulación, tiroides…)")+ta("meds","Medicamentos que consume (incluye anticoagulantes)")+ta("cir","Cirugías previas")+ta("prev","Procedimientos estéticos previos y complicaciones")+'<div class="two">'+sl("emb","Embarazo o lactancia",["No","Embarazada","Lactancia"])+sl("tab","Cigarrillo o vapeadores",["No","Sí"])+sl("alc","Alcohol",["No","Ocasional","Frecuente"])+'</div>'+ta("obs","Observaciones")+'</div>';
+ var cs=S.citas.filter(function(c){return c.pacId===p.id}).sort(function(a,b){return a.fecha<b.fecha?1:-1});
+ var pr='<button class="btn noprint" onclick="openCita(null,TODAY,\''+p.id+'\')">+ Registrar procedimiento / agendar</button>'+(cs.length?"":'<p class="mut">Aún no hay procedimientos registrados.</p>');
+ cs.forEach(function(c){pr+='<div class="tl"><div class="dot"></div><div class="card"><div class="ch"><b>'+fd(c.fecha)+' · '+c.hora+'</b><span class="tag '+ecls(c.estado)+'">'+c.estado+'</span></div><p style="margin:6px 0"><b>'+esc(c.cargos.filter(function(x){return x.c==="proc"}).map(function(x){return x.n}).join(", ")||"Sin procedimiento")+'</b>'+(c.zona?' · Zona: '+esc(c.zona):'')+'</p>'+
+  c.cargos.filter(function(x){return x.c!=="proc"}).map(function(x){return '<small>• '+esc(x.n)+(x.q>1?' ×'+x.q:'')+' · '+$$(x.p*x.q)+'</small>'}).join("")+
+  c.mas.map(function(m){return '<small>• Masajes de '+m.t.toLowerCase()+(m.extra?' ADICIONALES':'')+': '+mres(m)+(m.cob?' · '+$$(m.cob):'')+'</small>'}).join("")+
+  '<small>'+(c.cons?'✔ Consentimiento firmado':'○ Consentimiento pendiente')+'</small>'+(c.notas?'<small>Notas: '+esc(c.notas)+'</small>':'')+'<small>Total '+$$(tot(c))+' · Abonado '+$$(pag(c))+' · Saldo <b>'+$$(tot(c)-pag(c))+'</b></small><button class="btn o s noprint" onclick="openCita(\''+c.id+'\')">Editar</button> <button class="btn o s noprint" onclick="X=\'mas\';render()">📅 Calendario de masajes</button></div></div>'});
+ var sg='<div class="panel noprint"><div class="two"><label>Fecha<input type="date" id="sf" value="'+TODAY+'"></label><label>Tipo<select id="st">'+["Control","Curación","Masaje","Observación","Llamada"].map(function(t){return '<option>'+t+'</option>'}).join("")+'</select></label></div><label>Nota<textarea id="sx"></textarea></label><button class="btn" onclick="as()">Guardar nota de seguimiento</button></div>';
+ (p.seg||[]).slice().sort(function(a,b){return a.f<b.f?1:-1}).forEach(function(s){sg+='<div class="card"><div class="ch"><b>'+fd(s.f)+' · '+s.t+'</b><button class="noprint" style="border:0;background:none;cursor:pointer" onclick="ds(\''+s.id+'\')">🗑</button></div><p style="margin:4px 0 0">'+esc(s.x)+'</p></div>'});
+ var ct='',gt=0,ga=0;cs.slice().reverse().filter(function(c){return c.estado!=="Cancelada"}).forEach(function(c){gt+=tot(c);ga+=pag(c);ct+='<div class="card"><b>'+fd(c.fecha)+' · '+esc(c.cargos.filter(function(x){return x.c==="proc"}).map(function(x){return x.n}).join(", ")||"Cuenta")+'</b><table><tr><th>Concepto</th><th>Valor</th></tr>'+c.cargos.map(function(x){return '<tr><td>'+esc(x.n)+(x.q>1?' ×'+x.q:'')+'</td><td>'+$$(x.p*x.q)+'</td></tr>'}).join("")+c.mas.filter(function(m){return m.cob}).map(function(m){return '<tr><td>Masajes '+m.t.toLowerCase()+(m.extra?' adicionales':'')+'</td><td>'+$$(m.cob)+'</td></tr>'}).join("")+'<tr><td><b>Total</b></td><td><b>'+$$(tot(c))+'</b></td></tr></table><table><tr><th>Abonos</th><th>Valor</th></tr>'+(c.abonos.map(function(a){return '<tr><td>'+fd(a.f)+' · '+esc(a.nota||"")+'</td><td>'+$$(a.m)+'</td></tr>'}).join("")||'<tr><td class="mut">Sin abonos</td><td></td></tr>')+'<tr><td><b>Saldo pendiente</b></td><td><b class="'+(tot(c)-pag(c)>0?"n":"g")+'">'+$$(tot(c)-pag(c))+'</b></td></tr></table></div>'});
+ ct=(ct||'<p class="mut">Sin movimientos.</p>')+'<div class="tot"><div><span>Total de la paciente</span><b>'+$$(gt)+'</b></div><div><span>Total abonado</span><b>'+$$(ga)+'</b></div><div><span>Saldo pendiente</span><b class="'+(gt-ga>0?"n":"g")+'">'+$$(gt-ga)+'</b></div></div>';
+ var dc='<div class="panel noprint"><label>Tipo de documento<select id="dt"><option>Consentimiento</option><option>Valoración</option><option>Foto</option><option>Otro</option></select></label><label class="btn">Adjuntar archivo (PDF o imagen)<input type="file" hidden accept="application/pdf,image/*" onchange="at(this)"></label></div>';
+ (p.docs||[]).forEach(function(d){dc+='<div class="card" style="display:flex;gap:8px;align-items:center"><div style="flex:1"><b>'+d.tipo+'</b><small>'+esc(d.name)+' · '+fd(d.f)+'</small></div><button class="btn o s noprint" onclick="od(\''+d.id+'\')">Abrir</button><button class="btn r s noprint" onclick="dd(\''+d.id+'\')">🗑</button></div>'});
+ return[["gen","Datos generales",gen],["ant","Antecedentes",ant],["proc","Procedimientos",pr],["mas","Masajes",sMas(p)],["seg","Seguimiento",sg],["cta","Cuenta",ct],["doc","Documentos",dc]]}
+function vExp(){var p=gpa();if(!p){T="pac";return vPac()}
+ var x=pt(p),ed=edad(p.nac),h='<button class="btn o s noprint" onclick="go(\'pac\')">← Pacientes</button><div class="hd"><div class="av">'+ini(p.n)+'</div><div><h2>'+esc(p.n)+'</h2><p>CC '+esc(p.ced||"—")+(ed!==""?' · '+ed+' años':'')+(p.ciu?' · '+esc(p.ciu):'')+'</p></div><div class="bd">'+(x.t-x.a>0?'<span class="tag n">Saldo '+$$(x.t-x.a)+'</span>':'<span class="tag g">Al día</span>')+'</div></div>',s=secs(p);
+ if(XALL)h+=s.map(function(z){return '<h3>'+z[1]+'</h3>'+z[2]}).join("");
+ else h+='<div class="tabs noprint">'+s.map(function(z){return '<button class="'+(X===z[0]?"on":"")+'" onclick="X=\''+z[0]+'\';render()">'+z[1]+'</button>'}).join("")+'</div>'+s.filter(function(z){return z[0]===X})[0][2];
+ return h+'<div class="noprint"><button class="btn o" onclick="pr()">🖨 Imprimir historia clínica / guardar PDF</button><button class="btn r" onclick="dp()">Eliminar paciente</button></div>'}
+function pr(){XALL=true;render();setTimeout(function(){window.print();XALL=false;render()},300)}
+function as(){var x=$("sx").value.trim();if(!x)return toast("Escribe la nota");gpa().seg.push({id:uid(),f:$("sf").value,t:$("st").value,x:x});save();render()}
+function ds(id){if(confirm("¿Borrar nota?")){var p=gpa();p.seg=p.seg.filter(function(s){return s.id!==id});save();render()}}
+function at(inp){var f=inp.files[0];if(!f)return;var tp=$("dt").value;toast("Subiendo…");upl(f,PID).then(function(u){gpa().docs.push({id:u.id,path:u.path,tipo:tp,name:f.name,f:TODAY});save();render();toast("Documento guardado")}).catch(function(e){toast("No se pudo subir: "+(e.message||e))})}
+function od(id){var d=gpa().docs.find(function(x){return x.id===id});if(!d||!d.path)return toast("Este archivo no está en la nube");var w=window.open("","_blank");sb.storage.from(BK).createSignedUrl(d.path,120).then(function(r){if(r.error||!r.data){if(w)w.close();toast("No se pudo abrir");return}if(w)w.location=r.data.signedUrl;else window.location=r.data.signedUrl})}
+function dd(id){if(!confirm("¿Quitar este documento?"))return;var p=gpa(),d=p.docs.find(function(x){return x.id===id}),done=function(){p.docs=p.docs.filter(function(x){return x.id!==id});save();render()};if(d&&d.path)sb.storage.from(BK).remove([d.path]).then(done);else done()}
+function dp(){if(!confirm("¿Eliminar la paciente y todos sus registros?"))return;var p=gpa(),ph=(p.docs||[]).map(function(d){return d.path}).filter(Boolean);if(ph.length)sb.storage.from(BK).remove(ph);S.pac=S.pac.filter(function(x){return x.id!==PID});S.citas=S.citas.filter(function(c){return c.pacId!==PID});save();go("pac")}
+
+/* ---------- ALTA RÁPIDA ---------- */
+var QF={};
+function qp(){QF={};var o=S.prices.filter(function(p){return p.c==="proc"}).map(function(p){return '<option value="'+p.id+'">'+esc(p.n)+'</option>'}).join("");
+ openM('<div class="mh"><b>Nueva paciente</b><button onclick="closeM()">✕</button></div><label>Nombre completo<input id="q_n"></label><label>Cédula<input id="q_c" inputmode="numeric"></label><label>Teléfono<input id="q_t" type="tel"></label><label>Procedimiento<select id="q_p" onchange="qpc()"><option value="">Elegir…</option>'+o+'</select></label><div class="two"><label>Valor del procedimiento<input id="q_v" type="number" inputmode="numeric"></label><label>Separó con<input id="q_s" type="number" inputmode="numeric"></label></div><div class="two"><label>Fecha de la cita<input id="q_f" type="date" value="'+TODAY+'"></label><label>Hora<input id="q_h" type="time" value="09:00"></label></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="q_m" style="width:auto"> Incluye masajes (inicia con 10 de drenaje; al terminar se pregunta por moldeo)</label><label class="btn o">Adjuntar PDF de consentimiento<input type="file" hidden accept="application/pdf,image/*" onchange="qf(\'c\',this)"></label><p class="mut" id="q_fc" style="margin:0"></p><label class="btn o">Adjuntar PDF de valoración<input type="file" hidden accept="application/pdf,image/*" onchange="qf(\'v\',this)"></label><p class="mut" id="q_fv" style="margin:0"></p><button class="btn" onclick="qsave()">Guardar paciente</button>')}
+function qpc(){var p=S.prices.find(function(x){return x.id===$("q_p").value});if(p){$("q_v").value=p.p;$("q_s").value=p.s}}
+function qf(k,inp){var f=inp.files[0];if(!f)return;QF[k]=f;$(k==="c"?"q_fc":"q_fv").textContent="✔ "+f.name}
+function qsave(){var n=$("q_n").value.trim();if(!n)return toast("Escribe el nombre");
+ var p={id:uid(),n:n,ced:$("q_c").value.trim(),tel:$("q_t").value.trim(),docs:[],seg:[]},pr=S.prices.find(function(x){return x.id===$("q_p").value}),v=+$("q_v").value||0,sp=+$("q_s").value||0;
+ var fs=[];["c","v"].forEach(function(k){if(QF[k])fs.push([k,QF[k]])});
+ Promise.all(fs.map(function(z){return upl(z[1],p.id).then(function(u){p.docs.push({id:u.id,path:u.path,tipo:z[0]==="c"?"Consentimiento":"Valoración",name:z[1].name,f:TODAY})})})).catch(function(e){toast("No se pudo subir un archivo: "+(e.message||e))}).then(function(){
+  S.pac.push(p);
+  if(pr||v||sp){S.citas.push({id:uid(),pacId:p.id,fecha:$("q_f").value||TODAY,hora:$("q_h").value||"09:00",estado:"Agendada",zona:"",cons:!!QF.c,cargos:[{n:pr?pr.n:"Procedimiento",p:v,q:1,s:pr?pr.s:0,c:"proc"}],abonos:sp?[{f:TODAY,m:sp,nota:"Separación del cupo"}]:[],mas:$("q_m").checked?[mkB("Drenaje",false,0)]:[],notas:""})}
+  save();$("md").hidden=true;PID=p.id;X="proc";XALL=false;go("exp");toast("Paciente guardada")})}
+/* ---------- MASAJES (calendario de 10 días) ---------- */
+function mkB(t,extra,cob){var s=[];for(var i=0;i<10;i++)s.push({f:"",e:""});return{id:uid(),t:t,extra:!!extra,cob:cob||0,fin:false,sess:s}}
+function gc(id){return S.citas.find(function(c){return c.id===id})}
+function gb(cid,bid){return gc(cid).mas.find(function(m){return m.id===bid})}
+function mres(m){var ok=m.sess.filter(function(s){return s.e==="ok"}).length,no=m.sess.filter(function(s){return s.e==="no"}).length,d=m.sess.filter(function(s){return s.f}).map(function(s){return s.f}).sort();return ok+' asistió, '+no+' faltó, de 10'+(d.length?' · del '+fd(d[0])+' al '+fd(d[d.length-1]):'')+(m.fin?' · Finalizado':' · En curso')}
+function sm(cid,bid,i){var s=gb(cid,bid).sess[i];s.e=s.e===""?"ok":s.e==="ok"?"no":"";if(s.e&&!s.f)s.f=TODAY;if(!s.e)s.f="";save();render()}
+function sd(cid,bid,i,v){gb(cid,bid).sess[i].f=v;save()}
+function mcob(cid,bid,v){gb(cid,bid).cob=+v||0;save();toast("Valor actualizado")}
+function mpr(t){var it=S.prices.find(function(p){return p.c==="mas"&&p.n.toLowerCase().indexOf(t.toLowerCase())>-1});return it?it.p:0}
+function ab(cid,t,extra){gc(cid).mas.push(mkB(t,extra,extra?mpr(t):0));save();render();toast(extra?"Se agregaron 10 masajes adicionales de "+t.toLowerCase():"Masajes de "+t.toLowerCase()+" iniciados")}
+var AQ=null;
+function fm(cid,bid){var c=gc(cid),m=gb(cid,bid);m.fin=true;save();var o=m.t==="Drenaje"?"Moldeo":"Drenaje";
+ if(!m.extra&&!c.mas.some(function(x){return x.t===o})){AQ={cid:cid,t:o};openM('<div class="mh"><b>Masajes finalizados ✔</b><button onclick="closeM()">✕</button></div><p>Finalizaron los masajes de '+m.t.toLowerCase()+'.</p><p><b>¿Empiezan ahora los masajes de '+o.toLowerCase()+'?</b></p><div class="two"><button class="btn" onclick="ays()">Sí, empezar</button><button class="btn o" onclick="closeM()">No por ahora</button></div>')}else render()}
+function ays(){$("md").hidden=true;ab(AQ.cid,AQ.t,false)}
+function blk2(c,m){var ok=m.sess.filter(function(s){return s.e==="ok"}).length,no=m.sess.filter(function(s){return s.e==="no"}).length;
+ return '<div class="card"><div class="ch"><b>Masajes de '+m.t.toLowerCase()+(m.extra?' · adicionales':'')+'</b><span class="tag '+(m.fin?"g":"")+'">'+(m.fin?"Finalizado":"En curso")+'</span></div><small>✔ '+ok+' asistió · ✗ '+no+' faltó · '+(10-ok-no)+' pendientes</small>'+(m.extra?'<label>Valor cobrado<input type="number" inputmode="numeric" value="'+(m.cob||"")+'" onchange="mcob(\''+c.id+'\',\''+m.id+'\',this.value)"></label>':'')+
+ '<div class="ses">'+m.sess.map(function(s,i){return '<div class="se '+s.e+'"><button onclick="sm(\''+c.id+'\',\''+m.id+'\','+i+')">'+(s.e==="ok"?"✔":s.e==="no"?"✗":(i+1))+'</button><input type="date" value="'+s.f+'" onchange="sd(\''+c.id+'\',\''+m.id+'\','+i+',this.value)"></div>'}).join("")+'</div>'+(m.fin?'':'<button class="btn s noprint" onclick="fm(\''+c.id+'\',\''+m.id+'\')">Finalizar masajes de '+m.t.toLowerCase()+'</button>')+'</div>'}
+function sMas(p){var cs=S.citas.filter(function(c){return c.pacId===p.id&&c.estado!=="Cancelada"}).sort(function(a,b){return a.fecha<b.fecha?1:-1}),h="";
+ if(!cs.length)return '<p class="mut">Primero registra un procedimiento para esta paciente.</p>';
+ cs.forEach(function(c){var nm=c.cargos.filter(function(x){return x.c==="proc"}).map(function(x){return x.n}).join(", ")||"Procedimiento",i1=c.mas.some(function(m){return m.t==="Drenaje"&&!m.extra}),i2=c.mas.some(function(m){return m.t==="Moldeo"&&!m.extra});
+  h+='<div class="panel"><b>'+fd(c.fecha)+' · '+esc(nm)+'</b><small class="mut" style="display:block">Toca el cuadro: ✔ asistió, ✗ faltó, vacío = pendiente.</small>'+c.mas.map(function(m){return blk2(c,m)}).join("")+
+  '<div class="two noprint">'+(i1?'':'<button class="btn o s" onclick="ab(\''+c.id+'\',\'Drenaje\',false)">+ Iniciar drenaje (10)</button>')+(i2?'':'<button class="btn o s" onclick="ab(\''+c.id+'\',\'Moldeo\',false)">+ Iniciar moldeo (10)</button>')+'<button class="btn o s" onclick="ab(\''+c.id+'\',\'Drenaje\',true)">+ Adicionar 10 de drenaje</button><button class="btn o s" onclick="ab(\''+c.id+'\',\'Moldeo\',true)">+ Adicionar 10 de moldeo</button></div></div>'});
+ return h}
+/* ---------- GASTOS FIJOS ---------- */
+function fq(f){return f.per==="m"?(f.v||0)/2:(f.v||0)}
+function fqt(){var t=0;S.fijos.forEach(function(f){t+=fq(f)});return t}
+function vFij(){return '<div class="panel"><h3 style="margin-top:0">Gastos fijos (editables)</h3><p class="mut" style="margin-top:0">Arriendo, pagos al personal y presupuesto de medicamentos. Se descuentan solos en Cuentas. Si pones «Mensual», se cuenta la mitad en cada quincena.</p>'+S.fijos.map(function(f,i){return '<div class="li"><input class="t" style="flex:2" value="'+esc(f.n)+'" oninput="gf('+i+',\'n\',this.value)"><input type="number" inputmode="numeric" value="'+(f.v||0)+'" oninput="gf('+i+',\'v\',this.value)"><select style="max-width:105px" onchange="gf('+i+',\'per\',this.value)"><option value="q"'+(f.per!=="m"?" selected":"")+'>Quincenal</option><option value="m"'+(f.per==="m"?" selected":"")+'>Mensual</option></select><button onclick="df('+i+')">🗑</button></div>'}).join("")+'<button class="btn o s" onclick="af()">+ Añadir gasto fijo</button><div class="tot"><div><span>Total de gastos fijos por quincena</span><b id="ft">'+$$(fqt())+'</b></div></div></div>'}
+function gf(i,k,v){S.fijos[i][k]=k==="v"?(+v||0):v;save();var e=$("ft");if(e)e.textContent=$$(fqt())}
+function af(){S.fijos.push({id:uid(),n:"Nuevo gasto",v:0,per:"q"});save();render()}
+function df(i){if(confirm("¿Quitar este gasto fijo?")){S.fijos.splice(i,1);save();render()}}
+function vGas(){return vFij()+'<h3>Otros gastos (por fecha)</h3>'+vGas0()}
+/* ---------- GASTOS ---------- */
+function mg(d){G.m+=d;if(G.m<0){G.m=11;G.y--}if(G.m>11){G.m=0;G.y++}render()}
+function vGas0(){var mk=G.y+"-"+pad(G.m+1),l=S.gastos.filter(function(g){return g.f.slice(0,7)===mk}).sort(function(a,b){return a.f<b.f?1:-1}),by={},t=0;l.forEach(function(g){by[g.c]=(by[g.c]||0)+g.m;t+=g.m});
+ var h='<div class="bar"><button onclick="mg(-1)">‹</button><b>'+MES[G.m]+' '+G.y+'</b><button onclick="mg(1)">›</button></div><div class="panel"><div class="two"><label>Fecha<input type="date" id="gf" value="'+TODAY+'"></label><label>Valor<input type="number" inputmode="numeric" id="gm"></label></div><label>Categoría<select id="gc">'+CATS.map(function(c){return '<option>'+c+'</option>'}).join("")+'</select></label><label>Paciente (opcional, para pagos por paciente)<select id="gp"><option value="">—</option>'+S.pac.map(function(p){return '<option value="'+p.id+'">'+esc(p.n)+'</option>'}).join("")+'</select></label><label>Detalle<input id="gd"></label><button class="btn" onclick="ag()">Agregar gasto</button></div>';
+ h+='<div class="panel">'+Object.keys(by).map(function(k){return '<div class="ch"><span>'+esc(k)+'</span><b>'+$$(by[k])+'</b></div>'}).join("")+'<hr style="border:0;border-top:1px solid var(--line)"><div class="ch"><b>Total del mes</b><b class="n">'+$$(t)+'</b></div></div>';
+ l.forEach(function(g){h+='<div class="card ch"><div><b>'+$$(g.m)+'</b> · '+esc(g.c)+'<small>'+fd(g.f)+(g.pid?' · '+esc(pn(g.pid)):'')+(g.d?' · '+esc(g.d):'')+'</small></div><button style="border:0;background:none;cursor:pointer" onclick="dg(\''+g.id+'\')">🗑</button></div>'});return h}
+function ag(){var m=+$("gm").value;if(!m||!$("gf").value)return toast("Pon fecha y valor");S.gastos.push({id:uid(),f:$("gf").value,c:$("gc").value,pid:$("gp").value,d:$("gd").value,m:m});save();render();toast("Gasto agregado")}
+function dg(id){if(confirm("¿Borrar gasto?")){S.gastos=S.gastos.filter(function(g){return g.id!==id});save();render()}}
+/* ---------- CUENTAS ---------- */
+function mq(d){Q.m+=d;if(Q.m<0){Q.m=11;Q.y--}if(Q.m>11){Q.m=0;Q.y++}render()}
+function vCue(){var a=Q.h===1?1:16,b=Q.h===1?15:new Date(Q.y,Q.m+1,0).getDate(),r0=iso(Q.y,Q.m,a),r1=iso(Q.y,Q.m,b),ing=0,bp={},pend=0,np={};
+ S.citas.forEach(function(c){(c.abonos||[]).forEach(function(x){if(x.f>=r0&&x.f<=r1){ing+=x.m||0;bp[c.pacId]=(bp[c.pacId]||0)+(x.m||0)}});if(c.fecha>=r0&&c.fecha<=r1&&c.estado!=="Cancelada"){np[c.pacId]=1;pend+=tot(c)-pag(c)}});
+ var gas=0,bc={},gp2={};S.gastos.forEach(function(g){if(g.f>=r0&&g.f<=r1){gas+=g.m;bc[g.c]=(bc[g.c]||0)+g.m;if(g.pid)gp2[g.pid]=(gp2[g.pid]||0)+g.m}});var fx=0;S.fijos.forEach(function(f){fx+=fq(f)});gas+=fx;var li=ing-gas;
+ var h='<div class="bar"><button onclick="mq(-1)">‹</button><b>'+MES[Q.m]+' '+Q.y+'</b><button onclick="mq(1)">›</button></div><div class="two"><button class="btn '+(Q.h===1?"":"o")+' s" onclick="Q.h=1;render()">1 al 15</button><button class="btn '+(Q.h===2?"":"o")+' s" onclick="Q.h=2;render()">16 al '+b+'</button></div>';
+ h+='<div class="panel"><small class="mut">Te queda libre después de pagar arriendo, personal y medicamentos</small><div class="big '+(li<0?"n":"")+'">'+$$(li)+'</div><small class="mut">Ingresos − gastos de la quincena</small></div>';
+ h+='<div class="panel"><div class="ch"><span>Ingresos (abonos recibidos)</span><b class="g">'+$$(ing)+'</b></div>'+Object.keys(bp).map(function(k){return '<small class="mut" style="display:block">'+esc(pn(k))+': '+$$(bp[k])+'</small>'}).join("")+'</div>';
+ h+='<div class="panel"><div class="ch"><span>Gastos fijos de la quincena</span><b class="n">'+$$(fx)+'</b></div>'+S.fijos.map(function(f){return '<small class="mut" style="display:block">'+esc(f.n)+': '+$$(fq(f))+'</small>'}).join("")+'</div><div class="panel"><div class="ch"><span>Otros gastos registrados</span><b class="n">'+$$(gas-fx)+'</b></div>'+Object.keys(bc).map(function(k){return '<small class="mut" style="display:block">'+esc(k)+': '+$$(bc[k])+'</small>'}).join("")+'</div>';
+ var ks=Object.keys(bp).concat(Object.keys(gp2).filter(function(k){return!(k in bp)}));
+ if(ks.length)h+='<div class="panel"><h3 style="margin-top:0">Ganancia por paciente</h3><table><tr><th>Paciente</th><th>Ingresó</th><th>Gasto</th><th>Queda</th></tr>'+ks.map(function(k){var i=bp[k]||0,g=gp2[k]||0;return '<tr><td>'+esc(pn(k))+'</td><td>'+$$(i)+'</td><td>'+$$(g)+'</td><td><b class="'+(i-g<0?"n":"g")+'">'+$$(i-g)+'</b></td></tr>'}).join("")+'</table><p class="mut" style="font-size:12px">Los gastos sin paciente (arriendo, medicamentos…) solo se descuentan del total.</p></div>';
+ h+='<div class="warn">Pacientes con cita en la quincena: <b>'+Object.keys(np).length+'</b><br>Saldo pendiente por cobrar de esas citas: <b>'+$$(pend)+'</b></div>';return h}
+/* ---------- PRECIOS ---------- */
+function gpr(i,k,v){S.prices[i][k]=k==="n"?v:(+v||0);save()}
+function vPre(){var h='<p class="mut">Cambia nombres y valores cuando quieras. «Separa con» es el abono sugerido. Los cambios solo afectan los registros nuevos.</p>';
+ Object.keys(CN).forEach(function(k){h+='<h3>'+CN[k]+'</h3><div class="panel">';S.prices.forEach(function(p,i){if(p.c!==k)return;h+='<div class="li"><input class="t" style="flex:2" value="'+esc(p.n)+'" oninput="gpr('+i+',\'n\',this.value)"><input type="number" inputmode="numeric" value="'+p.p+'" oninput="gpr('+i+',\'p\',this.value)" title="Precio"><input type="number" inputmode="numeric" value="'+(p.s||0)+'" oninput="gpr('+i+',\'s\',this.value)" title="Separa con"><button onclick="dpr('+i+')">🗑</button></div>'});h+='<button class="btn o s" onclick="apr(\''+k+'\')">+ Añadir</button></div>'});
+ h+='<p class="mut" style="font-size:12px">Columnas: nombre · precio · separa con.</p><h3>Copia de seguridad</h3><div class="panel"><p class="mut" style="margin-top:0">Tus datos se guardan en la nube (Supabase). Esta copia es un respaldo extra que puedes guardar en tu computador (no incluye los archivos adjuntos).</p><button class="btn" onclick="ex()">Descargar copia de datos</button><label class="btn o">Restaurar copia<input type="file" hidden accept=".json" onchange="im(this)"></label></div><button class="btn r" onclick="logout()">Cerrar sesión</button>';return h}
+function apr(k){S.prices.push({id:uid(),n:"Nuevo",c:k,p:0,s:0});save();render()}
+function dpr(i){if(confirm("¿Quitar de la lista?")){S.prices.splice(i,1);save();render()}}
+function ex(){var b=new Blob([JSON.stringify(S)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="copia_luxurybellas_"+TODAY+".json";a.click()}
+function im(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(!d.prices||!d.citas)throw 0;if(!confirm("Esto reemplaza todos los datos actuales. ¿Continuar?"))return;S=d;if(!S.fijos)S.fijos=JSON.parse(JSON.stringify(DEF.fijos));save();render();toast("Copia restaurada")}catch(e){toast("Archivo no válido")}};r.readAsText(f)}
+/* ---------- SUPABASE: sesión y sincronización ---------- */
+var CFG={url:"https://syoblruwisqiuifmivkq.supabase.co",key:"sb_publishable_e_Vque0Q6gYXkLnLuOvW3w_sFfi2lW3"},sb=null,UID=null,LASTU=null,CONFLICT=false,pushing=false,again=false,saveT=null;
+function setSt(t){var e=$("st");if(e)e.textContent=t}
+function norm(){S.prices=S.prices||JSON.parse(JSON.stringify(DEF.prices));S.fijos=S.fijos||JSON.parse(JSON.stringify(DEF.fijos));S.pac=S.pac||[];S.citas=S.citas||[];S.bloq=S.bloq||{};S.gastos=S.gastos||[];S.pac.forEach(function(p){p.docs=p.docs||[];p.seg=p.seg||[]});S.citas.forEach(function(c){c.mas=c.mas||[];c.cargos=c.cargos||[];c.abonos=c.abonos||[]})}
+function showLogin(m){$("lg").hidden=false;$("lm").textContent=m||""}
+function login(){if(!sb)return;$("lm").textContent="Verificando…";sb.auth.signInWithPassword({email:$("le").value.trim(),password:$("lp").value}).then(function(r){if(r.error)return showLogin("Correo o contraseña incorrectos.");start(r.data.user)})}
+function logout(){if(!sb)return;sb.auth.signOut().then(function(){location.reload()})}
+function start(u){UID=u.id;$("lg").hidden=true;load()}
+function load(){setSt("Cargando…");sb.from("lb_panel").select("data,updated_at").eq("user_id",UID).maybeSingle().then(function(r){
+ if(r.error){toast("No se pudo cargar: "+r.error.message);setSt("⚠ Sin conexión a la nube");norm();render();return}
+ if(r.data){S=r.data.data;LASTU=r.data.updated_at;norm();setSt("✔ Datos de la nube");render()}
+ else{norm();sb.from("lb_panel").insert({user_id:UID,data:S}).select("updated_at").single().then(function(x){if(x.error){toast("No se pudo crear tu espacio: "+x.error.message);setSt("⚠ Sin guardar")}else{LASTU=x.data.updated_at;setSt("✔ Espacio creado en la nube")}render()})}})}
+function push(){if(CONFLICT||!sb||!UID)return;if(!LASTU){setSt("⚠ Sin conexión a la nube");return}if(pushing){again=true;return}pushing=true;setSt("Guardando…");
+ sb.from("lb_panel").update({data:S,updated_at:new Date().toISOString()}).eq("user_id",UID).eq("updated_at",LASTU).select("updated_at").then(function(r){pushing=false;
+  if(r.error){setSt("⚠ No se guardó en la nube");toast("No se pudo guardar: "+r.error.message)}
+  else if(!r.data||!r.data.length){CONFLICT=true;setSt("⚠ Conflicto");$("cf").hidden=false}
+  else{LASTU=r.data[0].updated_at;setSt("✔ Guardado en la nube");if(again){again=false;push()}}})}
+function boot(){import("https://esm.sh/@supabase/supabase-js@2").then(function(m){sb=m.createClient(CFG.url,CFG.key);return sb.auth.getSession()}).then(function(r){var u=r.data&&r.data.session&&r.data.session.user;if(u)start(u);else showLogin("")}).catch(function(){showLogin("No se pudo conectar. Revisa tu internet y recarga.")})}
+if(!window.__NOBOOT)boot();
+</script>
+</body>
+</html>
